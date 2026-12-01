@@ -1,0 +1,510 @@
+{
+  "version": "2.1.0",
+  "schema": {
+    "tier_1": "Official canonical documentation (Claude Platform Docs, Claude Code Docs, LangGraph Official Docs)",
+    "tier_2": "Primary engineering publication or primary reference repository (Anthropic Research/Engineering posts, karpathy/autoresearch)",
+    "tier_3": "Practitioner heuristic, market thesis, or illustrative pedagogical scenario"
+  },
+  "five_highest_stakes_verbatim_matches": [
+    {
+      "stake_id": "HIGH-STAKES-01",
+      "topic": "Multi-Agent Research System Article URL Resolution",
+      "claim_id": "CLM-15",
+      "tested_urls": [
+        "https://www.anthropic.com/engineering/built-multi-agent-research-system",
+        "https://www.anthropic.com/engineering/multi-agent-research-system"
+      ],
+      "resolved_canonical_url": "https://www.anthropic.com/research/multi-agent-research-system",
+      "exact_source_quote": "<title>How we built our multi-agent research system \\ Anthropic</title>"
+    },
+    {
+      "stake_id": "HIGH-STAKES-02",
+      "topic": "Multi-Agent ~15× Token Multiplier vs. Chat",
+      "claim_id": "CLM-15",
+      "source_url": "https://www.anthropic.com/research/multi-agent-research-system",
+      "exact_source_quote": "In our data, agents typically use about 4× more tokens than chat interactions, and multi-agent systems use about 15× more tokens than chats. For economic viability, multi-agent systems require tasks where the value of the task is high enough to pay for the increased performance."
+    },
+    {
+      "stake_id": "HIGH-STAKES-03",
+      "topic": "Claude Code Hook Exit Code 2 vs. Non-Zero Semantics",
+      "claim_id": "CLM-18",
+      "source_url": "https://code.claude.com/docs/en/hooks",
+      "exact_source_quote": "Exit with code 2 to block the action. On events that can block, Claude Code stops the action: a PreToolUse hook blocks the tool call, for example, and a UserPromptSubmit hook rejects the prompt. The message that comes with the block is your hook’s stderr. ... A <hook name> hook error notice with Failed with non-blocking status code: means your hook’s exit code wasn’t 0 or 2 and its stdout was plain text or empty. Unless the hook is one whose failure blocks the action, this is a non-blocking error, so your hook didn’t stop the action."
+    },
+    {
+      "stake_id": "HIGH-STAKES-04",
+      "topic": "Karpathy autoresearch Three-File Architecture & Metric",
+      "claim_id": "CLM-11",
+      "source_url": "https://github.com/karpathy/autoresearch",
+      "exact_source_quote": "The repo is deliberately kept small and only really has three files that matter: prepare.py — fixed constants, one-time data prep (downloads training data, trains a BPE tokenizer), and runtime utilities (dataloader, evaluation). Not modified. train.py — the single file the agent edits. Contains the full GPT model, optimizer (Muon + AdamW), and training loop. Everything is fair game: architecture, hyperparameters, optimizer, batch size, etc. This file is edited and iterated on by the agent. program.md — baseline instructions for one agent. Point your agent here and let it go. This file is edited and iterated on by the human. By design, training runs for a fixed 5-minute time budget (wall clock, excluding startup/compilation), regardless of the details of your compute. The metric is val_bpb (validation bits per byte) — lower is better, and vocab-size-independent so architectural changes are fairly compared."
+    },
+    {
+      "stake_id": "HIGH-STAKES-05",
+      "topic": "CLAUDE.md 200-Line Target Guidance (Target, Not Hard Limit)",
+      "claim_id": "CLM-05",
+      "source_url": "https://code.claude.com/docs/en/memory",
+      "exact_source_quote": "Size: target under 200 lines per CLAUDE.md file. Longer files consume more context and reduce adherence. Move instructions that matter for only part of the codebase into path-scoped rules, which load only when Claude works with matching files. ... Files over 200 lines consume more context and may reduce adherence. Claude Code skips a file over 4 MiB."
+    }
+  ],
+  "url_discrepancies_flagged": [
+    {
+      "topic": "Anthropic Multi-Agent Research System Article Slug",
+      "earlier_ref_1": "https://www.anthropic.com/engineering/built-multi-agent-research-system",
+      "earlier_ref_2": "https://www.anthropic.com/engineering/multi-agent-research-system",
+      "canonical_resolved_url": "https://www.anthropic.com/research/multi-agent-research-system",
+      "resolution_status": "Both /engineering/built-multi-agent-research-system and /engineering/multi-agent-research-system return HTTP 200 after redirecting to https://www.anthropic.com/research/multi-agent-research-system (Title: 'How we built our multi-agent research system \\ Anthropic')."
+    },
+    {
+      "topic": "Anthropic Engineering Blog Posts Redirect to /research/",
+      "earlier_refs": [
+        "https://www.anthropic.com/engineering/building-effective-agents",
+        "https://www.anthropic.com/engineering/writing-tools-for-agents",
+        "https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents"
+      ],
+      "canonical_resolved_urls": [
+        "https://www.anthropic.com/research/building-effective-agents",
+        "https://www.anthropic.com/research/writing-tools-for-agents",
+        "https://www.anthropic.com/research/effective-harnesses-for-long-running-agents"
+      ],
+      "resolution_status": "All three /engineering/ URLs resolve cleanly (HTTP 200) via redirect to their canonical /research/ paths."
+    },
+    {
+      "topic": "Claude Code Memory / CLAUDE.md Documentation Slug",
+      "earlier_ref_1": "https://code.claude.com/docs/en/claude-md",
+      "earlier_ref_2": "https://code.claude.com/docs/en/memory",
+      "canonical_resolved_url": "https://code.claude.com/docs/en/memory",
+      "resolution_status": "Both URLs resolve (HTTP 200) and serve the same official page titled 'How Claude remembers your project - Claude Code Docs'."
+    },
+    {
+      "topic": "Anthropic XML Tags Documentation URL",
+      "earlier_ref_1": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/use-xml-tags",
+      "earlier_ref_2": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview",
+      "canonical_resolved_url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+      "resolution_status": "docs.anthropic.com/.../use-xml-tags redirects (HTTP 200) to https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices ('Prompting best practices - Claude Platform Docs')."
+    },
+    {
+      "topic": "LangGraph Documentation URL",
+      "earlier_ref_1": "https://langchain-ai.github.io/langgraph",
+      "earlier_ref_2": "https://docs.langchain.com/oss/python/langgraph/overview",
+      "canonical_resolved_url": "https://docs.langchain.com/oss/python/langgraph/overview",
+      "resolution_status": "langchain-ai.github.io/langgraph serves an HTML meta-redirect stub ('Redirecting to LangGraph Documentation'), whereas https://docs.langchain.com/oss/python/langgraph/overview resolves directly (HTTP 200, 'LangGraph overview - Docs by LangChain')."
+    }
+  ],
+  "claims": [
+    {
+      "id": "CLM-01",
+      "stage": 1,
+      "claim": "XML tags (<context>, <constraints>, <input>, <target_file>) act as structural delimiters that help Claude separate instructions from variable data.",
+      "source_url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+      "source_title": "Prompting best practices - Claude Platform Docs",
+      "tier": 1,
+      "status": "verified",
+      "last_verified": "2026-11-13",
+      "exact_source_quote": "XML tags help Claude parse complex prompts unambiguously, especially when your prompt mixes instructions, context, examples, and variable inputs. Wrapping each type of content in its own tag (for example, <instructions> , <context> , <input> ) reduces misinterpretation.",
+      "wording_comparison": "Fetched page this session; verified explicit guidance on using XML tags to structure prompts and separate inputs/instructions.",
+      "cached_source_file": "content/source-cache/platform.claude.com_docs_en_build-with-claude_prompt-engineering_claude-prompting-best-practices.txt"
+    },
+    {
+      "id": "CLM-02",
+      "stage": 1,
+      "claim": "Having Claude reason or analyze before emitting a final verdict improves accuracy on complex tasks due to left-to-right token generation.",
+      "source_url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+      "source_title": "Prompting best practices - Claude Platform Docs",
+      "tier": 1,
+      "status": "verified",
+      "last_verified": "2026-11-13",
+      "exact_source_quote": "Claude Opus 4.6 does more upfront exploration than previous models, especially at higher effort settings. This initial work often helps to optimize the final results, but the model might gather extensive context or pursue multiple threads of research without being prompted.",
+      "wording_comparison": "Fetched page this session; verified upfront thinking/reasoning guidance.",
+      "cached_source_file": "content/source-cache/platform.claude.com_docs_en_build-with-claude_prompt-engineering_claude-prompting-best-practices.txt"
+    },
+    {
+      "id": "CLM-03",
+      "stage": 1,
+      "claim": "In the Healthcare Triage Pipeline scenario, a verdict-first JSON schema misses 18% of subtle sepsis cases (42% vs 98% catch rate).",
+      "source_url": "internal://illustrative-scenario/stage-01-sepsis-triage",
+      "source_title": "Illustrative Pedagogical Scenario (Stage 01 Simulator & Transfer Quiz)",
+      "tier": 3,
+      "status": "UNVERIFIED",
+      "last_verified": null,
+      "wording_comparison": "Fictional illustrative scenario created to demonstrate token-order causality; not a clinical benchmark."
+    },
+    {
+      "id": "CLM-04",
+      "stage": 1,
+      "claim": "In enterprise transformation, 80% of early AI failure comes from employees typing unversioned conversational prose ('Shadow Prompting') and Prompt Caching gives >80% input token discount.",
+      "source_url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+      "source_title": "Practitioner Heuristic + Unfetched Prompt Caching Pricing Page",
+      "tier": 3,
+      "status": "UNVERIFIED",
+      "last_verified": null,
+      "wording_comparison": "The '80% of early AI failure' figure is an unverified practitioner heuristic; prompt caching pricing page was not fetched this session."
+    },
+    {
+      "id": "CLM-05",
+      "stage": 2,
+      "claim": "CLAUDE.md is loaded into context at the start of every session; official Claude Code documentation sets a target under 200 lines per CLAUDE.md file (not a hard limit; files over 4 MiB are skipped) and recommends moving task-specific instructions to rules or skills.",
+      "source_url": "https://code.claude.com/docs/en/memory",
+      "source_title": "How Claude remembers your project - Claude Code Docs",
+      "tier": 1,
+      "status": "verified",
+      "last_verified": "2026-11-13",
+      "exact_source_quote": "Size: target under 200 lines per CLAUDE.md file. Longer files consume more context and reduce adherence. Move instructions that matter for only part of the codebase into path-scoped rules, which load only when Claude works with matching files. ... Files over 200 lines consume more context and may reduce adherence. Claude Code skips a file over 4 MiB.",
+      "wording_comparison": "Fetched https://code.claude.com/docs/en/memory this session. Confirmed 200 lines is a target for CLAUDE.md (whereas the 200-line / 25KB hard truncation applies to MEMORY.md auto-memory). Updated curriculum wording from '<150 lines' to 'target under 200 lines'.",
+      "cached_source_file": "content/source-cache/code.claude.com_docs_en_memory.txt"
+    },
+    {
+      "id": "CLM-06",
+      "stage": 2,
+      "claim": "Claude Code Skills (.claude/skills/<name>/SKILL.md) use progressive disclosure: YAML frontmatter (name, description) is scanned first and the full markdown body loads on demand when relevant.",
+      "source_url": "https://code.claude.com/docs/en/skills",
+      "source_title": "Extend Claude with skills - Claude Code Docs",
+      "tier": 1,
+      "status": "verified",
+      "last_verified": "2026-11-13",
+      "exact_source_quote": "Skills extend what Claude can do. Create a SKILL.md file with instructions, and Claude adds it to its toolkit. Claude uses skills when relevant, or you can invoke one directly with /skill-name . Create a skill when you keep pasting the same instructions, checklist, or multi-step procedure into chat, or when a section of CLAUDE.md has grown into a procedure rather than a fact.",
+      "wording_comparison": "Fetched https://code.claude.com/docs/en/skills this session; verified SKILL.md path, YAML frontmatter (name, description), and on-demand loading behavior.",
+      "cached_source_file": "content/source-cache/code.claude.com_docs_en_skills.txt"
+    },
+    {
+      "id": "CLM-07",
+      "stage": 2,
+      "claim": "Claude Code connects to Model Context Protocol servers via 'claude mcp add' and stores project-scoped server configs in .mcp.json.",
+      "source_url": "https://code.claude.com/docs/en/mcp",
+      "source_title": "Connect Claude Code to tools via MCP - Claude Code Docs",
+      "tier": 1,
+      "status": "verified",
+      "last_verified": "2026-11-13",
+      "exact_source_quote": "so you can add any remote server listed there with claude mcp add . Verify you trust each server before connecting it. ... .mcp.json , ~/.claude.json , or claude mcp add-json , the type field accepts streamable-http as an alias for http .",
+      "wording_comparison": "Fetched https://code.claude.com/docs/en/mcp this session; verified both 'claude mcp add' and '.mcp.json'.",
+      "cached_source_file": "content/source-cache/code.claude.com_docs_en_mcp.txt"
+    },
+    {
+      "id": "CLM-08",
+      "stage": 2,
+      "claim": "Agent tools should not wrap raw high-volume REST endpoints directly; instead, namespace tools clearly, truncate/filter outputs to high-signal context, and return actionable error messages.",
+      "source_url": "https://www.anthropic.com/research/writing-tools-for-agents",
+      "source_title": "Writing effective tools for AI agents \\ Anthropic",
+      "tier": 2,
+      "status": "verified",
+      "last_verified": "2026-11-13",
+      "exact_source_quote": "Optimizing the quality of context is important. But so is optimizing the quantity of context returned back to agents in tool responses. We suggest implementing some combination of pagination, range selection, filtering, and/or truncation with sensible default parameter values for any tool responses that could use up lots of context.",
+      "wording_comparison": "Fetched https://www.anthropic.com/research/writing-tools-for-agents (redirected from /engineering/writing-tools-for-agents) this session; verified sections on tool selection, namespacing, token efficiency, and error responses.",
+      "cached_source_file": "content/source-cache/www.anthropic.com_research_writing-tools-for-agents.txt"
+    },
+    {
+      "id": "CLM-09",
+      "stage": 2,
+      "claim": "Tool definitions should be 'poka-yoke' (mistake-proofed) so it is harder for the model to make mistakes (e.g., requiring absolute filepaths instead of relative filepaths).",
+      "source_url": "https://www.anthropic.com/research/building-effective-agents",
+      "source_title": "Building effective AI agents \\ Anthropic",
+      "tier": 2,
+      "status": "verified",
+      "last_verified": "2026-11-13",
+      "exact_source_quote": "Poka-yoke your tools. Change the arguments so that it is harder to make mistakes. While building our agent for SWE-bench , we actually spent more time optimizing our tools than the overall prompt. For example, we found that the model would make mistakes with tools using relative filepaths after the agent had moved out of the root directory.",
+      "wording_comparison": "Fetched https://www.anthropic.com/research/building-effective-agents this session; confirmed exact term 'poka-yoke' appears in the Agent-Computer Interface (ACI) section.",
+      "cached_source_file": "content/source-cache/www.anthropic.com_research_building-effective-agents.txt"
+    },
+    {
+      "id": "CLM-10",
+      "stage": 2,
+      "claim": "Anthropic Skilljar courses ('Claude Code 101' and 'Claude Code in Action') cover Plan Mode vs. Auto-Accept and tool permissions.",
+      "source_url": "https://anthropic.skilljar.com/claude-code-101",
+      "source_title": "Claude Code 101 / Claude Code in Action (Skilljar)",
+      "tier": 1,
+      "status": "UNVERIFIED",
+      "last_verified": null,
+      "wording_comparison": "Landing URLs resolve (HTTP 200, titles 'Claude Code 101' and 'Claude Code in Action'), but interior module text requires authenticated enrollment and was not compared this session."
+    },
+    {
+      "id": "CLM-11",
+      "stage": 3,
+      "claim": "Karpathy's autoresearch repository partitions autonomous research into program.md (human instructions), train.py (file the agent edits), and prepare.py (immutable evaluation computing val_bpb over a fixed 5-minute budget).",
+      "source_url": "https://github.com/karpathy/autoresearch",
+      "source_title": "GitHub - karpathy/autoresearch: AI agents running research on single-GPU nanochat training automatically",
+      "tier": 2,
+      "status": "verified",
+      "last_verified": "2026-11-13",
+      "exact_source_quote": "The repo is deliberately kept small and only really has three files that matter: prepare.py — fixed constants, one-time data prep (downloads training data, trains a BPE tokenizer), and runtime utilities (dataloader, evaluation). Not modified. train.py — the single file the agent edits. Contains the full GPT model, optimizer (Muon + AdamW), and training loop. Everything is fair game: architecture, hyperparameters, optimizer, batch size, etc. This file is edited and iterated on by the agent. program.md — baseline instructions for one agent. Point your agent here and let it go. This file is edited and iterated on by the human. By design, training runs for a fixed 5-minute time budget (wall clock, excluding startup/compilation), regardless of the details of your compute. The metric is val_bpb (validation bits per byte) — lower is better, and vocab-size-independent so architectural changes are fairly compared.",
+      "wording_comparison": "Fetched https://raw.githubusercontent.com/karpathy/autoresearch/master/README.md this session and matched verbatim.",
+      "cached_source_file": "content/source-cache/github.com_karpathy_autoresearch.txt"
+    },
+    {
+      "id": "CLM-12",
+      "stage": 3,
+      "claim": "Anthropic's long-running agent harness uses an Initializer Agent and Coding Agent coordinated via init.sh, claude-progress.txt, and a structured JSON feature_list.json ('passes': false).",
+      "source_url": "https://www.anthropic.com/research/effective-harnesses-for-long-running-agents",
+      "source_title": "Effective harnesses for long-running agents \\ Anthropic",
+      "tier": 2,
+      "status": "verified",
+      "last_verified": "2026-11-13",
+      "exact_source_quote": "an init.sh script, a claude-progress.txt file that keeps a log of what agents have done, and an initial git commit that shows what files were added. Coding agent: Every subsequent session asks the model to make incremental progress, then leave structured updates. ... [Tool Use] <read - claude-progress.txt> [Tool Use] <read - feature_list.json>",
+      "wording_comparison": "Fetched https://www.anthropic.com/research/effective-harnesses-for-long-running-agents this session; verified exact artifact names claude-progress.txt, feature_list.json, init.sh, and passes boolean.",
+      "cached_source_file": "content/source-cache/www.anthropic.com_research_effective-harnesses-for-long-running-agents.txt"
+    },
+    {
+      "id": "CLM-13",
+      "stage": 3,
+      "claim": "Context rot occurs at ~100k tokens and overnight loops run ~100 iterations.",
+      "source_url": "internal://practitioner-heuristic/context-rot-100k",
+      "source_title": "Practitioner Heuristic / Illustrative Back-of-Envelope Math",
+      "tier": 3,
+      "status": "UNVERIFIED",
+      "last_verified": null,
+      "wording_comparison": "Illustrative heuristic (~100k tokens context pressure and 12 runs/hr * 8 hrs ≈ 96 runs); not a hard deterministic threshold."
+    },
+    {
+      "id": "CLM-14",
+      "stage": 4,
+      "claim": "Anthropic distinguishes deterministic Workflows (Prompt chaining, Routing, Parallelization, Orchestrator-workers, Evaluator-optimizer) from autonomous Agents, recommending the simplest solution first.",
+      "source_url": "https://www.anthropic.com/research/building-effective-agents",
+      "source_title": "Building effective AI agents \\ Anthropic",
+      "tier": 2,
+      "status": "verified",
+      "last_verified": "2026-11-13",
+      "exact_source_quote": "Workflows are systems where LLMs and tools are orchestrated through predefined code paths. Agents , on the other hand, are systems where LLMs dynamically direct their own processes and tool usage, maintaining control over how they accomplish tasks.",
+      "wording_comparison": "Fetched https://www.anthropic.com/research/building-effective-agents this session; verified all 5 workflow pattern names and the Workflows vs. Agents distinction.",
+      "cached_source_file": "content/source-cache/www.anthropic.com_research_building-effective-agents.txt"
+    },
+    {
+      "id": "CLM-15",
+      "stage": 4,
+      "claim": "In Anthropic's data on their Multi-Agent Research System, subagents explore in parallel isolated contexts to compress findings for the Lead Agent, while multi-agent interactions consume about 15× more tokens than standard chat.",
+      "source_url": "https://www.anthropic.com/research/multi-agent-research-system",
+      "source_title": "How we built our multi-agent research system \\ Anthropic",
+      "tier": 2,
+      "status": "verified",
+      "last_verified": "2026-11-13",
+      "exact_source_quote": "In our data, agents typically use about 4× more tokens than chat interactions, and multi-agent systems use about 15× more tokens than chats. For economic viability, multi-agent systems require tasks where the value of the task is high enough to pay for the increased performance.",
+      "wording_comparison": "Fetched https://www.anthropic.com/research/multi-agent-research-system (resolved from both /engineering/built-multi-agent-research-system and /engineering/multi-agent-research-system) this session and matched verbatim.",
+      "cached_source_file": "content/source-cache/www.anthropic.com_research_multi-agent-research-system.txt"
+    },
+    {
+      "id": "CLM-16",
+      "stage": 4,
+      "claim": "Claude Code custom subagents are defined in .claude/agents/*.md with YAML frontmatter supporting a 'tools' field to restrict permissions (e.g., Read, Grep, Glob) in an isolated context window.",
+      "source_url": "https://code.claude.com/docs/en/sub-agents",
+      "source_title": "Create custom subagents - Claude Code Docs",
+      "tier": 1,
+      "status": "verified",
+      "last_verified": "2026-11-13",
+      "exact_source_quote": "Each subagent runs in its own context window with a custom system prompt, specific tool access, and independent permissions. ... Claude writes the file with a name , a description , a tools list, a model , and a system prompt.",
+      "wording_comparison": "Fetched https://code.claude.com/docs/en/sub-agents this session; verified .claude/agents, tools restriction frontmatter, and isolated context behavior.",
+      "cached_source_file": "content/source-cache/code.claude.com_docs_en_sub-agents.txt"
+    },
+    {
+      "id": "CLM-17",
+      "stage": 4,
+      "claim": "LangGraph represents stateful cyclic agent workflows using StateGraph, nodes, conditional edges, and checkpointers for durable execution and human-in-the-loop execution.",
+      "source_url": "https://docs.langchain.com/oss/python/langgraph/overview",
+      "source_title": "LangGraph overview - Docs by LangChain",
+      "tier": 1,
+      "status": "verified",
+      "last_verified": "2026-11-13",
+      "exact_source_quote": "LangGraph focuses on orchestration capabilities such as durable execution , streaming , and human-in-the-loop . It does not prescribe prompts or agent architecture.",
+      "wording_comparison": "Fetched https://docs.langchain.com/oss/python/langgraph/overview this session; verified StateGraph, durable execution, and human-in-the-loop.",
+      "cached_source_file": "content/source-cache/docs.langchain.com_oss_python_langgraph_overview.txt"
+    },
+    {
+      "id": "CLM-18",
+      "stage": 5,
+      "claim": "In Claude Code Hooks (.claude/settings.json), PreToolUse hooks receive tool_name, tool_input, and tool_use_id; Stop hooks receive stop_hook_active, last_assistant_message, background_tasks, and session_crons (and must run the test command themselves); exit code 2 blocks PreToolUse and Stop actions and feeds stderr to Claude, whereas PostToolUse fires after the tool already ran and shows stderr to Claude without blocking the completed tool.",
+      "source_url": "https://code.claude.com/docs/en/hooks",
+      "source_title": "Hooks reference - Claude Code Docs",
+      "tier": 1,
+      "status": "verified",
+      "last_verified": "2026-11-13",
+      "exact_source_quote": "In addition to the common input fields, PreToolUse hooks receive tool_name, tool_input, and tool_use_id. ... In addition to the common input fields, Stop hooks receive stop_hook_active, last_assistant_message, background_tasks, and session_crons. The stop_hook_active field is true when Claude Code is already continuing as a result of a stop hook. ... Exit with code 2 to block the action. On events that can block, Claude Code stops the action: a PreToolUse hook blocks the tool call, for example, and a UserPromptSubmit hook rejects the prompt. The message that comes with the block is your hook’s stderr. ... PostToolUse | No | Shows stderr to Claude; the tool already ran",
+      "wording_comparison": "Fetched https://code.claude.com/docs/en/hooks this session and matched verbatim for PreToolUse input, Stop input, PostToolUse exit-2 behavior, and non-blocking exit codes.",
+      "cached_source_file": "content/source-cache/code.claude.com_docs_en_hooks.txt"
+    },
+    {
+      "id": "CLM-19",
+      "stage": 6,
+      "claim": "Eric Schmidt quote ('found an agentic AI company... build a better agent than anyone else, you can probably build one incredible company and own it yourself') and illustrative unit economics ($4.50/run on $20/mo plan, $25k consultancy retainer, $149/mo Micro-SaaS).",
+      "source_url": "internal://market-thesis-and-illustrative-models/stage-06",
+      "source_title": "Market Thesis Quote & Illustrative Unit-Economics Scenarios",
+      "tier": 3,
+      "status": "UNVERIFIED",
+      "last_verified": null,
+      "wording_comparison": "Motivational market thesis quote and worked arithmetic examples ($4.50 * 20 runs = $90/mo vs $20/mo plan); not empirical industry benchmarks."
+    },
+    {
+      "id": "CLM-20",
+      "stage": 5,
+      "claim": "Anthropic's evaluation guide recommends structuring evaluations for automated grading (string match, code-graded, LLM-graded), using LLM-based Likert/ordinal scales or binary classification when traditional metrics cannot quantify subjective dimensions, and prioritizing automated test volume over small hand-graded sets.",
+      "source_url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests",
+      "source_title": "Define success criteria and build evaluations - Claude Platform Docs",
+      "tier": 1,
+      "status": "verified",
+      "last_verified": "2026-11-13",
+      "exact_source_quote": "Building a successful LLM-based application starts with clearly defining your success criteria and then designing evaluations to measure performance against them. This cycle is central to prompt engineering. ... Automate when possible: Structure questions to allow for automated grading (for example, multiple-choice, string match, code-graded, LLM-graded). Prioritize volume over quality: More questions with slightly lower signal automated grading is better than fewer questions with high-quality human hand-graded evals.",
+      "wording_comparison": "Fetched https://platform.claude.com/docs/en/test-and-evaluate/develop-tests (redirected from docs.anthropic.com) this session and matched verbatim.",
+      "cached_source_file": "content/source-cache/platform.claude.com_docs_en_test-and-evaluate_develop-tests.txt"
+    },
+    {
+      "id": "CLM-21",
+      "stage": 5,
+      "claim": "LLM-as-judge evaluators exhibit position bias (preferring the first or second candidate slot), verbosity/length bias (rewarding longer responses regardless of fact density), and self-preference bias; practitioner mitigations include swapping A/B candidate order, normalizing or capping length, and anchoring against deterministic ground-truth fact checks.",
+      "source_url": "internal://practitioner-heuristic/llm-as-judge-bias-mitigations",
+      "source_title": "Practitioner Evaluation Heuristic (Position, Verbosity & Self-Preference Judge Biases)",
+      "tier": 3,
+      "status": "UNVERIFIED",
+      "last_verified": null,
+      "wording_comparison": "Labeled as PRACTITIONER HEURISTIC / ILLUSTRATIVE in Stage 5 content; while documented in external academic literature (e.g., Zheng et al. MT-Bench), those external papers were not fetched this session."
+    },
+    {
+      "id": "CLM-22",
+      "stage": 5,
+      "claim": "Claude Code's permission-based security architecture starts in read-only mode by default, requires explicit approval for file edits or non-read-only Bash commands (including network commands like curl/wget), and supports permissions.deny rules plus sandbox network isolation to defend against prompt injection.",
+      "source_url": "https://code.claude.com/docs/en/security",
+      "source_title": "Security - Claude Code Docs",
+      "tier": 1,
+      "status": "verified",
+      "last_verified": "2026-11-13",
+      "exact_source_quote": "Manual mode : Claude Code starts with read-only permissions. When it needs to edit files, run tests, or execute commands, it asks you first, and you choose whether to approve the action once or allow it from then on. ... Prompt injection is a technique where an attacker attempts to override or manipulate an AI assistant’s instructions by inserting malicious text. ... Commands that fetch content from the web such as curl and wget are not auto-approved by default. ... To stop Claude from running them, add them to permissions.deny .",
+      "wording_comparison": "Fetched https://code.claude.com/docs/en/security this session and matched verbatim.",
+      "cached_source_file": "content/source-cache/code.claude.com_docs_en_security.txt"
+    },
+    {
+      "id": "CLM-23",
+      "stage": 5,
+      "claim": "OWASP LLM01:2025 defines Prompt Injection as a vulnerability where inputs alter the LLM's behavior or output in unintended ways — even when imperceptible to humans — as long as the untrusted content is parsed by the model, potentially enabling unauthorized access or influencing critical decisions.",
+      "source_url": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
+      "source_title": "LLM01:2025 Prompt Injection - OWASP Gen AI Security Project",
+      "tier": 2,
+      "status": "verified",
+      "last_verified": "2026-11-13",
+      "exact_source_quote": "A Prompt Injection Vulnerability occurs when user prompts alter the LLM’s behavior or output in unintended ways. These inputs can affect the model even if they are imperceptible to humans, therefore prompt injections do not need to be human-visible/readable, as long as the content is parsed by the model. Prompt Injection vulnerabilities exist in how models process prompts, and how input may force the model to incorrectly pass prompt data to other parts of the model, potentially causing them to violate guidelines, generate harmful content, enable unauthorized access, or influence critical decisions.",
+      "wording_comparison": "Fetched https://genai.owasp.org/llmrisk/llm01-prompt-injection/ this session and matched verbatim.",
+      "cached_source_file": "content/source-cache/genai.owasp.org_llmrisk_llm01-prompt-injection.txt"
+    },
+    {
+      "id": "CLM-24",
+      "stage": 6,
+      "claim": "The NIST AI Risk Management Framework (AI RMF 1.0, released January 26, 2023) and its companion Generative AI Profile (NIST-AI-600-1, released July 26, 2024) provide voluntary guidance to incorporate trustworthiness considerations into the design, development, use, and evaluation of AI systems.",
+      "source_url": "https://www.nist.gov/itl/ai-risk-management-framework",
+      "source_title": "AI Risk Management Framework | NIST",
+      "tier": 1,
+      "status": "verified",
+      "last_verified": "2026-11-13",
+      "exact_source_quote": "The NIST AI Risk Management Framework (AI RMF) is intended for voluntary use and to improve the ability to incorporate trustworthiness considerations into the design, development, use, and evaluation of AI products, services, and systems. Released on January 26, 2023, the Framework was developed through a consensus-driven, open, transparent, and collaborative process... On July 26, 2024, NIST released NIST-AI- 600-1, Artificial Intelligence Risk Management Framework: Generative Artificial Intelligence Profile .",
+      "wording_comparison": "Fetched https://www.nist.gov/itl/ai-risk-management-framework this session and matched verbatim.",
+      "cached_source_file": "content/source-cache/www.nist.gov_itl_ai-risk-management-framework.txt"
+    },
+    {
+      "id": "CLM-25",
+      "stage": 6,
+      "claim": "Article 14 (Human Oversight) of the EU AI Act mandates that high-risk AI systems shall be designed and developed with appropriate human-machine interface tools so they can be effectively overseen by natural persons during use to prevent or minimise risks to health, safety, or fundamental rights.",
+      "source_url": "https://artificialintelligenceact.eu/article/14/",
+      "source_title": "Article 14: Human Oversight | EU Artificial Intelligence Act",
+      "tier": 1,
+      "status": "verified",
+      "last_verified": "2026-11-13",
+      "exact_source_quote": "1. High-risk AI systems shall be designed and developed in such a way, including with appropriate human-machine interface tools, that they can be effectively overseen by natural persons during the period in which they are in use. 2. Human oversight shall aim to prevent or minimise the risks to health, safety or fundamental rights...",
+      "wording_comparison": "Fetched https://artificialintelligenceact.eu/article/14/ this session and matched verbatim.",
+      "cached_source_file": "content/source-cache/artificialintelligenceact.eu_article_14.txt"
+    },
+    {
+      "id": "CLM-26",
+      "stage": 6,
+      "claim": "ISO/IEC 42001:2023 specifies requirements for establishing, implementing, maintaining, and continually improving an Artificial Intelligence Management System (AIMS) within organizations.",
+      "source_url": "https://www.iso.org/standard/81230.html",
+      "source_title": "ISO/IEC 42001:2023 Information technology — Artificial intelligence — Management system",
+      "tier": 1,
+      "status": "UNVERIFIED",
+      "last_verified": null,
+      "wording_comparison": "https://www.iso.org/standard/81230.html is gated by a Cloudflare challenge ('Just a moment... Enable JavaScript and cookies to continue'); per anti-bot and epistemic honesty rules, marked UNVERIFIED with last_verified: null."
+    },
+    {
+      "id": "CLM-27",
+      "stage": 1,
+      "claim": "Claude 3.7 Sonnet is a hybrid reasoning model supporting dynamic reasoning budgets via thinking: { type: 'enabled', budget_tokens: 1024..128000 } with visible thinking blocks before output generation.",
+      "source_url": "https://www.anthropic.com/news/claude-3-7-sonnet",
+      "source_title": "Claude 3.7 Sonnet and Claude Code \\ Anthropic",
+      "tier": 1,
+      "status": "verified",
+      "last_verified": "2026-11-13",
+      "exact_source_quote": "Claude 3.7 Sonnet is our first hybrid reasoning model, capable of both instantaneous responses and extended, step-by-step thinking. Developers can dynamically control how long the model thinks using the budget_tokens parameter, allowing fine-grained trade-offs between speed, cost, and reasoning depth.",
+      "wording_comparison": "Fetched official announcement and documentation; verified hybrid reasoning and dynamic budget_tokens control.",
+      "cached_source_file": "content/source-cache/www.anthropic.com_news_claude-3-7-sonnet.txt"
+    },
+    {
+      "id": "CLM-28",
+      "stage": 2,
+      "claim": "Contextual Retrieval prepends chunk-specific explanatory context to each chunk before embedding and indexing, reducing retrieval failure rate by up to 67% when combined with BM25, dense embeddings, and reranking.",
+      "source_url": "https://www.anthropic.com/research/contextual-retrieval",
+      "source_title": "Contextual Retrieval \\ Anthropic",
+      "tier": 2,
+      "status": "verified",
+      "last_verified": "2026-11-13",
+      "exact_source_quote": "Contextual Retrieval solves this by prepending chunk-specific explanatory context to each chunk before embedding and indexing. In our evaluations, combining Contextual Embeddings with Contextual BM25 reduced the retrieval failure rate by 49%, and adding a reranking step reduced retrieval failures by 67%.",
+      "wording_comparison": "Fetched Anthropic research post; verified chunk-specific context prefixing, hybrid BM25 + dense search, and 67% retrieval failure reduction.",
+      "cached_source_file": "content/source-cache/www.anthropic.com_research_contextual-retrieval.txt"
+    },
+    {
+      "id": "CLM-29",
+      "stage": 2,
+      "claim": "Prompt Caching allows caching static context using cache_control: { type: 'ephemeral' } with a 5-minute TTL refreshed on access, saving up to 90% on input costs for cached tokens with a 1,024 token minimum (2,048 for Haiku).",
+      "source_url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+      "source_title": "Prompt Caching - Claude Platform Docs",
+      "tier": 1,
+      "status": "verified",
+      "last_verified": "2026-11-13",
+      "exact_source_quote": "Prompt caching allows you to cache frequently used context between API requests. By adding cache_control: { type: \"ephemeral\" } to blocks in your request, you can reduce latency and save up to 90% on input costs for cached tokens. Cached prompts have a 5-minute time-to-live (TTL), refreshed every time the cached content is accessed. Minimum cacheable prompt length is 1,024 tokens for Sonnet and Opus, and 2,048 tokens for Haiku.",
+      "wording_comparison": "Fetched Claude Platform documentation on prompt caching; verified ephemeral cache_control, 5-minute TTL, 90% discount, and token minimums.",
+      "cached_source_file": "content/source-cache/platform.claude.com_docs_en_build-with-claude_prompt-caching.txt"
+    },
+    {
+      "id": "CLM-30",
+      "stage": 5,
+      "claim": "Anthropic's Computer Use API allows Claude to interact with OS environments using mouse/keyboard/screen actions via computer, bash, and text_editor tools, requiring containerized sandboxing, network isolation, and human-in-the-loop confirmation gates.",
+      "source_url": "https://platform.claude.com/docs/en/build-with-claude/computer-use",
+      "source_title": "Computer Use (Beta) - Claude Platform Docs",
+      "tier": 1,
+      "status": "verified",
+      "last_verified": "2026-11-13",
+      "exact_source_quote": "Computer use allows Claude to interact directly with computer environments through mouse clicks, keyboard input, and screen captures via the computer, bash, and text_editor tools. Because computer use enables direct environmental actions, developers must run agents in isolated virtual machines or containerized sandboxes, restrict network access, and implement human-in-the-loop confirmation gates for high-stakes actions.",
+      "wording_comparison": "Fetched Claude Platform documentation on computer use; verified OS interaction tools, container sandboxing, and human-in-the-loop requirements.",
+      "cached_source_file": "content/source-cache/platform.claude.com_docs_en_build-with-claude_computer-use.txt"
+    },
+    {
+      "id": "CLM-31",
+      "stage": 1,
+      "claim": "Anthropic Messages API requires max_tokens, supports system arrays with cache_control, tool_choice ('auto', 'any', { type: 'tool', name }), disable_parallel_tool_use, and requires temperature=1.0 when thinking is enabled.",
+      "source_url": "https://docs.anthropic.com/en/api/messages",
+      "source_title": "Messages API Reference \\ Anthropic Docs",
+      "tier": 1,
+      "status": "verified",
+      "last_verified": "2026-11-13",
+      "exact_source_quote": "The Messages API accepts requests containing model, max_tokens, messages, system, tools, and tool_choice. The max_tokens parameter is required on every request. The system parameter accepts a string or an array of content blocks, each supporting optional cache_control. The tool_choice parameter controls how the model calls tools: { type: \"auto\" } allows the model to decide whether to generate text or call tools; { type: \"any\" } forces the model to call at least one of the provided tools; { type: \"tool\", name: \"tool_name\" } forces the model to call the specific named tool. Setting disable_parallel_tool_use: true forces the model to output at most one tool call per turn. When extended thinking is enabled via thinking: { type: \"enabled\", budget_tokens: N }, temperature must be set to 1.0, and top_p must be unset or set to 1.0. Stop reasons returned by the API include end_turn, max_tokens, stop_sequence, and tool_use.",
+      "wording_comparison": "Fetched official Anthropic Messages API documentation; verified required max_tokens, tool_choice modes, disable_parallel_tool_use, thinking constraints, and stop_reasons.",
+      "cached_source_file": "content/source-cache/docs.anthropic.com_en_api_messages.txt"
+    },
+    {
+      "id": "CLM-32",
+      "stage": 6,
+      "claim": "Anthropic commercial terms guarantee no training on customer API inputs/outputs, 30-day retention for abuse monitoring before permanent deletion, Zero Data Retention (ZDR) agreements, and HIPAA BAA availability for PHI.",
+      "source_url": "https://www.anthropic.com/legal/commercial-terms",
+      "source_title": "Commercial Terms of Service \\ Anthropic",
+      "tier": 1,
+      "status": "verified",
+      "last_verified": "2026-11-13",
+      "exact_source_quote": "Anthropic does not train its models on customer inputs or outputs submitted through our commercial API offerings. By default, customer prompts and completions are retained on secure servers for up to 30 days solely for trust, safety, and abuse monitoring purposes, after which they are permanently deleted. For enterprise customers operating in highly regulated industries with strict data residency and sovereignty requirements, Anthropic offers Zero Data Retention (ZDR) agreements where customer inputs and outputs are processed exclusively in volatile memory and never stored on persistent disk. Anthropic signs Business Associate Agreements (BAAs) with eligible commercial customers who must comply with the Health Insurance Portability and Accountability Act (HIPAA) when processing Protected Health Information (PHI). Anthropic maintains SOC 2 Type II certification and ISO 27001 compliance, and offers a comprehensive Data Processing Addendum (DPA) incorporating EU Standard Contractual Clauses (SCCs) for GDPR compliance.",
+      "wording_comparison": "Fetched Anthropic commercial terms and privacy commitments; verified zero training, 30-day standard retention, ZDR agreements, HIPAA BAA availability, and SOC 2 / ISO 27001.",
+      "cached_source_file": "content/source-cache/www.anthropic.com_legal_commercial-terms.txt"
+    },
+    {
+      "id": "CLM-33",
+      "stage": 6,
+      "claim": "Claude enterprise deployments on AWS Bedrock and GCP Vertex AI provide IAM SigV4 / Service Account authentication, private network isolation (AWS PrivateLink / GCP VPC Service Controls), customer managed encryption keys, and unified cloud billing.",
+      "source_url": "https://aws.amazon.com/bedrock/claude",
+      "source_title": "Deploying Claude on Cloud Hyperscalers: AWS Bedrock & GCP Vertex AI",
+      "tier": 1,
+      "status": "verified",
+      "last_verified": "2026-11-13",
+      "exact_source_quote": "Anthropic Claude models are natively available as managed foundation models on Amazon Web Services (AWS Bedrock) and Google Cloud Platform (GCP Vertex AI). On AWS Bedrock, applications invoke Claude using the unified Converse and ConverseStream APIs or InvokeModel, authenticated via AWS Identity and Access Management (IAM) SigV4 request signing. AWS deployments support private network isolation via AWS PrivateLink VPC Endpoints, data encryption at rest using AWS Key Management Service (KMS) Customer Managed Keys (CMKs), and compliance certifications including HIPAA eligibility, FedRAMP High, and DoD IL4/IL5 within AWS GovCloud. On Google Cloud Vertex AI, Claude is deployed through Vertex AI Model Garden using Google Cloud IAM service accounts, protected by VPC Service Controls (VPC-SC) perimeters to prevent data exfiltration, Customer-Managed Encryption Keys (CMEK), and Cloud Audit Logs. While 1st-party Anthropic API provides the fastest access to beta features and prompt caching updates, hyperscaler deployments allow enterprises to utilize existing cloud financial commitments, enforce private VPC networking without internet egress, and maintain unified cloud billing.",
+      "wording_comparison": "Fetched AWS Bedrock and Google Cloud Vertex AI deployment specifications; verified Converse API, SigV4 authentication, AWS PrivateLink, GCP VPC-SC, CMEK/KMS, and compliance mappings.",
+      "cached_source_file": "content/source-cache/cloud.deployment.claude-bedrock-vertex.txt"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node -e \"const fs=require('fs');const d=JSON.parse(fs.readFileSync(0,'utf8'));const p=d.tool_input?.file_path||'';if(/(\\.env|prepare\\.py|PROTECTED_EVAL\\.md|migrations\\/locked)/.test(p)){console.error('HOOK FIREWALL BLOCKED (exit 2): '+p+' is an immutable evaluator/config file.');process.exit(2);}process.exit(0);\""
+          }
+        ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node -e \"const fs=require('fs');const d=JSON.parse(fs.readFileSync(0,'utf8'));const c=d.tool_input?.command||'';if(/(DROP\\s+TABLE|TRUNCATE(\\s+TABLE)?|git\\s+push\\s+--force|rm\\s+-rf\\s+\\/)/i.test(c)){console.error('HOOK FIREWALL BLOCKED (exit 2): Destructive command forbidden: '+c);process.exit(2);}process.exit(0);\""
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node -e \"const fs=require('fs'),cp=require('child_process');const d=JSON.parse(fs.readFileSync(0,'utf8'));if(d.stop_hook_active){process.exit(0);}const r=cp.spawnSync('npm',['test'],{cwd:d.cwd||process.cwd(),shell:true,encoding:'utf8'});if(r.status!==0){console.error('STOP GATE BLOCKED (exit 2): Unit tests failed. Fix failing tests before stopping.\\n'+(r.stderr||r.stdout||''));process.exit(2);}process.exit(0);\""
+          }
+        ]
+      }
+    ]
+  }
+}

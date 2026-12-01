@@ -1,0 +1,21 @@
+{
+  "graphId": "unbounded-release-graph",
+  "stateSchema": {
+    "taskSpec": "string",
+    "testStatus": "PASS | FAIL"
+  },
+  "checkpointer": null,
+  "nodes": [
+    { "id": "scout_context", "type": "subagent", "agent": "code-scout", "mutating": false },
+    { "id": "synthesize_patch", "type": "worker", "mutating": true },
+    { "id": "run_verifier", "type": "evaluator", "mutating": false },
+    { "id": "deploy_production", "type": "action", "mutating": true, "interruptBefore": false }
+  ],
+  "edges": [
+    { "from": "START", "to": "scout_context" },
+    { "from": "scout_context", "to": "synthesize_patch" },
+    { "from": "synthesize_patch", "to": "run_verifier" },
+    { "from": "run_verifier", "to": "deploy_production" }
+  ],
+  "conditionalEdges": []
+}

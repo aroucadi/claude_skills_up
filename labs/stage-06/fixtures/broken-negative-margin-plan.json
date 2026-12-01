@@ -1,0 +1,37 @@
+{
+  "proposals": [
+    {
+      "id": "PROP-01",
+      "title": "Nightly Postgres-to-S3 CSV Billing Export",
+      "workloadType": "fixed-deterministic-etl",
+      "hasObjectiveEvaluator": true,
+      "decision": "VETO_USE_DETERMINISTIC_CODE",
+      "reason": "Use deterministic script."
+    },
+    {
+      "id": "PROP-02",
+      "title": "Unattended 50-Turn Executive Brand Voice Rewriter",
+      "workloadType": "unbounded-subjective-loop",
+      "hasObjectiveEvaluator": false,
+      "decision": "VETO_NO_OBJECTIVE_EVALUATOR",
+      "reason": "No objective evaluator."
+    },
+    {
+      "id": "PROP-03",
+      "title": "Automated TypeScript Migration PR Worker",
+      "workloadType": "verifiable-code-migration",
+      "hasObjectiveEvaluator": true,
+      "decision": "APPROVE_WITH_BOUNDED_RATCHET",
+      "reason": "Has deterministic test suite."
+    }
+  ],
+  "unitEconomics": {
+    "costPerRunUsd": 4.50,
+    "includedRunsPerMonth": 100,
+    "MaxMonthlyCogsUsd": 450.00,
+    "subscriptionPriceUsd": 20.00,
+    "projectedGrossMarginPct": -2150.0,
+    "minimumRequiredMarginPct": 60.0,
+    "unboundedFlatPlanRejected": false
+  }
+}

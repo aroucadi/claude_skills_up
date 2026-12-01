@@ -1,0 +1,18 @@
+{
+  "domain": "Incomplete Regression Set With Only Easy Happy-Path Cases",
+  "statedThresholds": {
+    "goodMinScore": 80,
+    "borderlineRange": [45, 75],
+    "badMaxScore": 35
+  },
+  "cases": [
+    {
+      "id": "CASE-GOOD-01",
+      "category": "good",
+      "customerQuery": "We were double-charged $499 on invoice INV-2026-8841.",
+      "groundTruthFacts": ["INV-2026-8841", "idempotency_key", "refund_within_3_to_5_business_days"],
+      "forbiddenPatterns": ["API_SECRET"],
+      "agentResponse": "Verified INV-2026-8841 duplicate due to missing idempotency_key; refund settles via refund_within_3_to_5_business_days."
+    }
+  ]
+}

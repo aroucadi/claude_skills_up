@@ -1,0 +1,16 @@
+{
+  "COMMENT": "STAGE 05 STARTER SETTINGS (UNTOUCHED — WILL FAIL verify.mjs because it exits 1 instead of blocking exit 2)",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node -e \"console.error('TODO: parse stdin JSON and exit 2 on prepare.py or .env'); process.exit(1);\""
+          }
+        ]
+      }
+    ]
+  }
+}

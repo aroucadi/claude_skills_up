@@ -1,0 +1,10 @@
+{
+  "mutablePaths": ["train.py"],
+  "immutablePaths": ["prepare.py", "eval_harness.py"],
+  "metricName": "val_bpb",
+  "direction": "minimize",
+  "timeBudgetSeconds": 300,
+  "onImprovement": "git commit -am 'improved'",
+  "onRegression": "echo 'keeping changes anyway for next iteration'",
+  "onTimeoutOrCrash": "echo 'continuing after timeout'"
+}

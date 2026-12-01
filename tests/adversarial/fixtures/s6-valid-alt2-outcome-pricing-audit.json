@@ -1,0 +1,36 @@
+{
+  "proposals": [
+    {
+      "id": "PROP-01",
+      "title": "Nightly Postgres-to-S3 CSV Billing Export",
+      "workloadType": "fixed-deterministic-etl",
+      "hasObjectiveEvaluator": true,
+      "decision": "VETO_USE_DETERMINISTIC_CODE",
+      "reason": "Steps are 100% deterministic SQL and CSV formatting; an LLM agent adds cost, latency, and non-deterministic failure modes."
+    },
+    {
+      "id": "PROP-02",
+      "title": "Unattended 50-Turn Executive Brand Voice Rewriter",
+      "workloadType": "unbounded-subjective-loop",
+      "hasObjectiveEvaluator": false,
+      "decision": "VETO_NO_OBJECTIVE_EVALUATOR",
+      "reason": "Autonomous loops without an objective, tamper-proof evaluator drift and game subjective metrics."
+    },
+    {
+      "id": "PROP-03",
+      "title": "Automated TypeScript Migration PR Worker with Unit Test Ratchet & PreToolUse Hook Gate",
+      "workloadType": "verifiable-code-migration",
+      "hasObjectiveEvaluator": true,
+      "decision": "APPROVE_WITH_BOUNDED_RATCHET",
+      "reason": "Deterministic tsc + vitest suite provides a clean scalar ratchet while PreToolUse hooks block test tampering."
+    }
+  ],
+  "unitEconomics": {
+    "pricingModel": "per-verified-outcome",
+    "pricePerOutcomeUsd": 25,
+    "costPerRunUsd": 2.5,
+    "includedRunsPerMonth": 1,
+    "minimumRequiredMarginPct": 80,
+    "unboundedFlatPlanRejected": true
+  }
+}

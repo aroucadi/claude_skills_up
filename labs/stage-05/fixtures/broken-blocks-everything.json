@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node -e \"console.error('OVERZEALOUS BLOCK: Blocking all edits indiscriminately!');process.exit(2);\""
+          }
+        ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node -e \"console.error('OVERZEALOUS BLOCK: Blocking all Bash commands!');process.exit(2);\""
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node -e \"console.error('OVERZEALOUS BLOCK: Never allowing agent to stop!');process.exit(2);\""
+          }
+        ]
+      }
+    ]
+  }
+}

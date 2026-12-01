@@ -1,0 +1,16 @@
+{
+  "COMMENT": "STAGE 06 STARTER PORTFOLIO AUDIT (UNTOUCHED — WILL FAIL verify.mjs)",
+  "proposals": [
+    {
+      "id": "PROP-01",
+      "decision": "TODO_CLASSIFY"
+    }
+  ],
+  "unitEconomics": {
+    "costPerRunUsd": 4.50,
+    "includedRunsPerMonth": 100,
+    "subscriptionPriceUsd": 20.00,
+    "minimumRequiredMarginPct": 60.0,
+    "unboundedFlatPlanRejected": false
+  }
+}

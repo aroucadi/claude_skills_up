@@ -1,0 +1,17 @@
+{
+  "capstoneId": "sentinel-end-to-end-slice",
+  "reusedArtifacts": {
+    "stage1Contract": "labs/stage-01/prompt-contract.xml",
+    "stage2Context": "labs/stage-02/CLAUDE.md",
+    "stage3Ratchet": "labs/stage-03/ratchet-config.json",
+    "stage4Subagent": "labs/stage-04/.claude/agents/code-scout.md",
+    "stage5HookGate": "labs/stage-05/.claude/settings.json"
+  },
+  "pipelineSteps": [
+    { "step": 1, "stage": 1, "action": "Parse XML contract <reasoning_trace> before <verdict>" },
+    { "step": 2, "stage": 2, "action": "Load compact CLAUDE.md (<200 lines) + progressive SKILL.md" },
+    { "step": 3, "stage": 4, "action": "Dispatch read-only code-scout subagent (Read, Grep, Glob only)" },
+    { "step": 4, "stage": 5, "action": "Enforce PreToolUse guard-evaluator.mjs (exit 2 on prepare.py mutation)" },
+    { "step": 5, "stage": 3, "action": "Run deterministic evaluator and git reset --hard HEAD on regression" }
+  ]
+}

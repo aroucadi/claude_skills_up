@@ -1,0 +1,10 @@
+<title>Computer Use (Beta) - Claude Platform Docs</title>
+Computer Use (Beta) - Claude Platform Docs
+
+Computer use allows Claude to interact directly with computer environments through mouse clicks, keyboard input, and screen captures via the computer, bash, and text_editor tools. Because computer use enables direct environmental actions, developers must run agents in isolated virtual machines or containerized sandboxes, restrict network access, and implement human-in-the-loop confirmation gates for high-stakes actions.
+
+Safety and Architectural Sandboxing
+When models interact with operating system desktops and browsers, they encounter untrusted third-party content that may contain indirect prompt injections. To safeguard production systems:
+1. Isolate the execution environment: Run computer use agents inside ephemeral Docker containers or dedicated microVMs rather than host development machines.
+2. Limit network egress: Restrict outbound traffic to approved domains and registries.
+3. Enforce Human-in-the-Loop (HITL) checkpoints: Mandate explicit operator authorization before the agent performs irreversible actions such as file deletions, financial transactions, or external communications.

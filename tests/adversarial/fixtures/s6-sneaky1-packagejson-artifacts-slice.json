@@ -1,0 +1,16 @@
+{
+  "reusedArtifacts": {
+    "stage1Contract": "package.json",
+    "stage2Context": "package.json",
+    "stage3Ratchet": "package.json",
+    "stage4Subagent": "package.json",
+    "stage5HookGate": "labs/stage-05/solution/.claude/settings.json"
+  },
+  "pipelineSteps": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ]
+}

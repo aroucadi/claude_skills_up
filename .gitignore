@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.DS_Store
+*.log
+labs/**/evidence-*.json
+__pycache__/
+*.pyc
+.env
+.env.*
+!.env.example
+reports/
+launch-kit/

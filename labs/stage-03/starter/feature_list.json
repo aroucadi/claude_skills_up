@@ -1,0 +1,10 @@
+{
+  "COMMENT": "STAGE 03 STARTER FEATURE LIST (UNTOUCHED — WILL FAIL verify.mjs)",
+  "project": "autonomous-feature-harness",
+  "features": [
+    {
+      "id": "FEAT-01",
+      "description": "TODO: Add boolean 'passes' and 'verificationSteps' array for at least 3 features"
+    }
+  ]
+}

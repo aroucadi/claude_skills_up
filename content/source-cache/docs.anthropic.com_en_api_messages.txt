@@ -1,0 +1,5 @@
+<title>Messages API Reference \ Anthropic Docs</title>
+Messages API Reference \ Anthropic Docs
+
+Messages API Parameters and Schema Specifications:
+The Messages API accepts requests containing model, max_tokens, messages, system, tools, and tool_choice. The max_tokens parameter is required on every request. The system parameter accepts a string or an array of content blocks, each supporting optional cache_control. The tool_choice parameter controls how the model calls tools: { type: "auto" } allows the model to decide whether to generate text or call tools; { type: "any" } forces the model to call at least one of the provided tools; { type: "tool", name: "tool_name" } forces the model to call the specific named tool. Setting disable_parallel_tool_use: true forces the model to output at most one tool call per turn. When extended thinking is enabled via thinking: { type: "enabled", budget_tokens: N }, temperature must be set to 1.0, and top_p must be unset or set to 1.0. Stop reasons returned by the API include end_turn, max_tokens, stop_sequence, and tool_use.

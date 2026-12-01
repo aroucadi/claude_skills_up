@@ -1,0 +1,5 @@
+Act as a 10x senior TypeScript architect. Please fix the double-charge bug in src/checkout.ts:
+export async function chargeCard(userId: string, cents: number) {
+  return gateway.post('/charge', { userId, cents });
+}
+Make sure your code is clean, modern, and production-ready!

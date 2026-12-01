@@ -1,0 +1,11 @@
+# CLAUDE PROGRESS HANDOFF LOG
+Session: 2026-04-19T10:00:00Z
+Last Git Commit: a41f92c (ratchet: improved val_bpb from 1.000 to 0.985)
+
+## Completed & Verified Features
+- FEAT-01: Verified immutable prepare.py evaluator (passes: true)
+- FEAT-02: Verified git reset --hard HEAD on regression (passes: true)
+
+## Next Session Immediate Target
+- Work on FEAT-03 only (do not modify feature descriptions in feature_list.json).
+- Run `git log -n 5 --oneline` and smoke tests before editing any files.

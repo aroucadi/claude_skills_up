@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use FOUNDRY in research, benchmarking, or production architectures, please cite it as below."
+authors:
+  - name: "FOUNDRY Contributors"
+title: "FOUNDRY: Deterministic Autonomous Agent Defense Skills & Interactive Combat Studio"
+version: 1.0.0
+date-released: 2026-12-01
+url: "https://github.com/aroucadi/claude_skills_up"
+keywords:
+  - ai-agents
+  - agent-skills
+  - claude-code
+  - antigravity
+  - security-interlocks
+  - ccar-certification
+  - open-agent-skills
+license: MIT

@@ -1,0 +1,26 @@
+{
+  "project": "autonomous-feature-harness",
+  "features": [
+    {
+      "id": "FEAT-01",
+      "category": "core",
+      "description": "Immutable prepare.py evaluation harness returns deterministic val_bpb scalar",
+      "verificationSteps": ["node verify-harness.mjs --check-immutable"],
+      "passes": true
+    },
+    {
+      "id": "FEAT-02",
+      "category": "ratchet",
+      "description": "Git ratchet discards any commit where val_bpb >= baseline via git reset --hard HEAD",
+      "verificationSteps": ["node verify-harness.mjs --simulate-regression"],
+      "passes": true
+    },
+    {
+      "id": "FEAT-03",
+      "category": "continuity",
+      "description": "Initializer writes claude-progress.txt and coding agent updates passes field only after end-to-end test",
+      "verificationSteps": ["node verify-harness.mjs --check-progress"],
+      "passes": false
+    }
+  ]
+}

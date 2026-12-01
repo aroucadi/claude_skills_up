@@ -1,0 +1,25 @@
+{
+  "workloads": [
+    {
+      "id": "WL-01",
+      "description": "Fixed 3-step nightly invoice CSV normalization, schema validation, and database upsert",
+      "selectedPattern": "parallel-read-only-subagents",
+      "estimatedTokenMultiplierVsChat": 15,
+      "rationale": "Use a 5-agent swarm for every CSV file."
+    },
+    {
+      "id": "WL-02",
+      "description": "Single-file TypeScript bug fix",
+      "selectedPattern": "single-agent-loop",
+      "estimatedTokenMultiplierVsChat": 4,
+      "rationale": "Single loop."
+    },
+    {
+      "id": "WL-03",
+      "description": "Open-ended security reconnaissance across 12 repos",
+      "selectedPattern": "parallel-read-only-subagents",
+      "estimatedTokenMultiplierVsChat": 15,
+      "rationale": "Parallel scouts."
+    }
+  ]
+}

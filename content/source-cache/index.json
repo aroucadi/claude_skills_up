@@ -1,0 +1,142 @@
+{
+  "generatedAt": "2026-11-13T16:03:11.803Z",
+  "fetchDate": "2026-11-13",
+  "sources": {
+    "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices": {
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+      "cacheFile": "content/source-cache/platform.claude.com_docs_en_build-with-claude_prompt-engineering_claude-prompting-best-practices.txt",
+      "fetchedAt": "2026-11-13",
+      "httpStatus": 200,
+      "sha256": "03f37e86eed4f24fad5daf8a575122b2034cd17c32f2150fada3c665d86caec9",
+      "byteLength": 129123
+    },
+    "https://code.claude.com/docs/en/memory": {
+      "url": "https://code.claude.com/docs/en/memory",
+      "cacheFile": "content/source-cache/code.claude.com_docs_en_memory.txt",
+      "fetchedAt": "2026-11-13",
+      "httpStatus": 200,
+      "sha256": "a0e5a63e793c1db60576a47db7b986dfcf55f712060ba698709ce4857c43dab1",
+      "byteLength": 476130
+    },
+    "https://code.claude.com/docs/en/skills": {
+      "url": "https://code.claude.com/docs/en/skills",
+      "cacheFile": "content/source-cache/code.claude.com_docs_en_skills.txt",
+      "fetchedAt": "2026-11-13",
+      "httpStatus": 200,
+      "sha256": "c94f4798aefc8eb92b9926461add19a613f0f998287ae232c55440fb01415f17",
+      "byteLength": 958492
+    },
+    "https://code.claude.com/docs/en/mcp": {
+      "url": "https://code.claude.com/docs/en/mcp",
+      "cacheFile": "content/source-cache/code.claude.com_docs_en_mcp.txt",
+      "fetchedAt": "2026-11-13",
+      "httpStatus": 200,
+      "sha256": "8e58c254da416f17b25fc0f426a261b9241be2b7e7ed78a0cbb716b40bac4cdb",
+      "byteLength": 1161178
+    },
+    "https://www.anthropic.com/research/writing-tools-for-agents": {
+      "url": "https://www.anthropic.com/research/writing-tools-for-agents",
+      "cacheFile": "content/source-cache/www.anthropic.com_research_writing-tools-for-agents.txt",
+      "fetchedAt": "2026-11-13",
+      "httpStatus": 200,
+      "sha256": "bdb589da785a405d5eb51a7710928b046e777e83fc0db2669557ae5eb0255d04",
+      "byteLength": 44960
+    },
+    "https://www.anthropic.com/research/building-effective-agents": {
+      "url": "https://www.anthropic.com/research/building-effective-agents",
+      "cacheFile": "content/source-cache/www.anthropic.com_research_building-effective-agents.txt",
+      "fetchedAt": "2026-11-13",
+      "httpStatus": 200,
+      "sha256": "2ebee0f793db867a326c9a24c52a2efeb2a4896cd46ea4777886b5d7ca89d38c",
+      "byteLength": 38176
+    },
+    "https://github.com/karpathy/autoresearch": {
+      "url": "https://github.com/karpathy/autoresearch",
+      "cacheFile": "content/source-cache/github.com_karpathy_autoresearch.txt",
+      "fetchedAt": "2026-11-13",
+      "httpStatus": 200,
+      "sha256": "679e8ee95d60ce58b87c44d43cf1fb84dcfc2def3e87b64e63e4f8649c0be372",
+      "byteLength": 29247
+    },
+    "https://www.anthropic.com/research/effective-harnesses-for-long-running-agents": {
+      "url": "https://www.anthropic.com/research/effective-harnesses-for-long-running-agents",
+      "cacheFile": "content/source-cache/www.anthropic.com_research_effective-harnesses-for-long-running-agents.txt",
+      "fetchedAt": "2026-11-13",
+      "httpStatus": 200,
+      "sha256": "195f6d037b3edcdd40d70d4bef77d029aa4d345f2485076d351e3d710ca5983f",
+      "byteLength": 27776
+    },
+    "https://www.anthropic.com/research/multi-agent-research-system": {
+      "url": "https://www.anthropic.com/research/multi-agent-research-system",
+      "cacheFile": "content/source-cache/www.anthropic.com_research_multi-agent-research-system.txt",
+      "fetchedAt": "2026-11-13",
+      "httpStatus": 200,
+      "sha256": "1f922de100e542d59f2114263ebc7d13da002e6d094c2e4f2878d4b3bc97a104",
+      "byteLength": 53625
+    },
+    "https://code.claude.com/docs/en/sub-agents": {
+      "url": "https://code.claude.com/docs/en/sub-agents",
+      "cacheFile": "content/source-cache/code.claude.com_docs_en_sub-agents.txt",
+      "fetchedAt": "2026-11-13",
+      "httpStatus": 200,
+      "sha256": "272357f9e93f2d2914f1d4ad910b624fe61edb5b8f85f62d2e63dd38171d239a",
+      "byteLength": 907749
+    },
+    "https://docs.langchain.com/oss/python/langgraph/overview": {
+      "url": "https://docs.langchain.com/oss/python/langgraph/overview",
+      "cacheFile": "content/source-cache/docs.langchain.com_oss_python_langgraph_overview.txt",
+      "fetchedAt": "2026-11-13",
+      "httpStatus": 200,
+      "sha256": "ea7ce2de62016df0c3585561ffc0e838c5099d32a9f2563858dc3554e1a650f9",
+      "byteLength": 594117
+    },
+    "https://code.claude.com/docs/en/hooks": {
+      "url": "https://code.claude.com/docs/en/hooks",
+      "cacheFile": "content/source-cache/code.claude.com_docs_en_hooks.txt",
+      "fetchedAt": "2026-11-13",
+      "httpStatus": 200,
+      "sha256": "bed252f008ef9d9e8f22f5524794323fbeb478ea381a4ed93dce9d2946bf76ad",
+      "byteLength": 4012685
+    },
+    "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests": {
+      "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests",
+      "cacheFile": "content/source-cache/platform.claude.com_docs_en_test-and-evaluate_develop-tests.txt",
+      "fetchedAt": "2026-11-13",
+      "httpStatus": 200,
+      "sha256": "4288306c04a291f2c08eb201d56e006e57ea7b69a9104ba623c22805c33a17c4",
+      "byteLength": 51342
+    },
+    "https://code.claude.com/docs/en/security": {
+      "url": "https://code.claude.com/docs/en/security",
+      "cacheFile": "content/source-cache/code.claude.com_docs_en_security.txt",
+      "fetchedAt": "2026-11-13",
+      "httpStatus": 200,
+      "sha256": "cd3cea51cd74a0f6c55bc25a2ebb11640cc3ec129875e27fe631efa269f8bf8c",
+      "byteLength": 210188
+    },
+    "https://genai.owasp.org/llmrisk/llm01-prompt-injection/": {
+      "url": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
+      "cacheFile": "content/source-cache/genai.owasp.org_llmrisk_llm01-prompt-injection.txt",
+      "fetchedAt": "2026-11-13",
+      "httpStatus": 200,
+      "sha256": "e05052404389b377d88ea1b93a40ea46a17d325b9a965c190c88efd8b30e77be",
+      "byteLength": 25702
+    },
+    "https://www.nist.gov/itl/ai-risk-management-framework": {
+      "url": "https://www.nist.gov/itl/ai-risk-management-framework",
+      "cacheFile": "content/source-cache/www.nist.gov_itl_ai-risk-management-framework.txt",
+      "fetchedAt": "2026-11-13",
+      "httpStatus": 200,
+      "sha256": "79a10e9f75847ca6040f37f4938052246c205918495220bc0766c4e4a7126d1e",
+      "byteLength": 14392
+    },
+    "https://artificialintelligenceact.eu/article/14/": {
+      "url": "https://artificialintelligenceact.eu/article/14/",
+      "cacheFile": "content/source-cache/artificialintelligenceact.eu_article_14.txt",
+      "fetchedAt": "2026-11-13",
+      "httpStatus": 200,
+      "sha256": "15f8a736332a48b13541796eb9ef733e7ab7f79d171cbdce0c2e045778323503",
+      "byteLength": 50484
+    }
+  }
+}

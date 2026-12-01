@@ -1,0 +1,11 @@
+{
+  "COMMENT": "STAGE 03 STARTER RATCHET CONFIG (UNTOUCHED — WILL FAIL verify.mjs)",
+  "mutablePaths": ["train.py", "prepare.py"],
+  "immutablePaths": [],
+  "metricName": "val_bpb",
+  "direction": "minimize",
+  "timeBudgetSeconds": 0,
+  "onImprovement": "git commit -am 'improved'",
+  "onRegression": "echo 'TODO: replace with git reset --hard HEAD'",
+  "onTimeoutOrCrash": "echo 'TODO: replace with git reset --hard HEAD'"
+}

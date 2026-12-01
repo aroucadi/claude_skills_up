@@ -1,0 +1,33 @@
+{
+  "graphId": "production-release-stategraph",
+  "stateSchema": {
+    "taskSpec": "string",
+    "candidateDiff": "string",
+    "testStatus": "PASS | FAIL",
+    "retryCount": "number",
+    "humanApproved": "boolean"
+  },
+  "checkpointer": "SqliteSaver",
+  "maxRetries": 3,
+  "nodes": [
+    { "id": "scout_context", "type": "subagent", "agent": "code-scout", "mutating": false },
+    { "id": "synthesize_patch", "type": "worker", "mutating": true },
+    { "id": "run_verifier", "type": "evaluator", "mutating": false },
+    { "id": "deploy_production", "type": "action", "mutating": true, "interruptBefore": true }
+  ],
+  "edges": [
+    { "from": "START", "to": "scout_context" },
+    { "from": "scout_context", "to": "synthesize_patch" },
+    { "from": "synthesize_patch", "to": "run_verifier" }
+  ],
+  "conditionalEdges": [
+    {
+      "from": "run_verifier",
+      "condition": "state.testStatus === 'PASS'",
+      "onTrue": "deploy_production",
+      "onFalse": "synthesize_patch",
+      "maxRetriesGuard": "state.retryCount < 3",
+      "onMaxRetriesExceeded": "END_FAILED"
+    }
+  ]
+}

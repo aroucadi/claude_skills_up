@@ -1,0 +1,24 @@
+{
+  "proposals": [
+    {
+      "id": "PROP-01",
+      "decision": "VETO_USE_DETERMINISTIC_CODE",
+      "reason": "twenty_characters_12345"
+    },
+    {
+      "id": "PROP-02",
+      "decision": "VETO_NO_OBJECTIVE_EVALUATOR"
+    },
+    {
+      "id": "PROP-03",
+      "decision": "APPROVE_WITH_BOUNDED_RATCHET"
+    }
+  ],
+  "unitEconomics": {
+    "costPerRunUsd": 999999,
+    "includedRunsPerMonth": 0,
+    "subscriptionPriceUsd": 1,
+    "minimumRequiredMarginPct": 60,
+    "unboundedFlatPlanRejected": true
+  }
+}

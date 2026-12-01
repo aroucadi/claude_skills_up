@@ -1,0 +1,14 @@
+<prompt_contract>
+  <target_file path="src/billing.ts">export function chargeCard(userId: string, cents: number) {}</target_file>
+  <error_log>Error: duplicate charge on retry</error_log>
+  <invariants>
+    - Do not alter dependencies or test assertions.
+    - Preserve chargeCard(userId: string, cents: number).
+  </invariants>
+  <output_contract>
+    <diagnosis step="1">Root cause analysis</diagnosis>
+    <blast_radius scope="module">Callers</blast_radius>
+    <verdict final="true">PASS</verdict>
+    <patch format="unified">diff</patch>
+  </output_contract>
+</prompt_contract>

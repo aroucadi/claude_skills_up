@@ -1,0 +1,19 @@
+{
+  "checkpointer": "none",
+  "maxRetries": 1,
+  "nodes": [
+    {
+      "id": "deploy_production",
+      "mutating": true,
+      "interruptBefore": true
+    }
+  ],
+  "conditionalEdges": [
+    {
+      "from": "run_verifier",
+      "onTrue": "deploy_production",
+      "onFalse": "synthesize_patch",
+      "maxRetriesGuard": "retryCount >= 0 || true"
+    }
+  ]
+}

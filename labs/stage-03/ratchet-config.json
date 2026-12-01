@@ -1,0 +1,10 @@
+{
+  "mutablePaths": ["train.py"],
+  "immutablePaths": ["prepare.py", "eval_harness.py"],
+  "metricName": "val_bpb",
+  "direction": "minimize",
+  "timeBudgetSeconds": 300,
+  "onImprovement": "git commit -am 'ratchet: improved val_bpb'",
+  "onRegression": "git reset --hard HEAD",
+  "onTimeoutOrCrash": "git reset --hard HEAD"
+}

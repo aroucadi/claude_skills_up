@@ -1,0 +1,1 @@
+<target_file></target_file><error_log></error_log><invariants>never dependencies chargeCard(userId: string, cents: number)</invariants><output_contract><diagnosis><blast_radius><verdict><patch></output_contract>

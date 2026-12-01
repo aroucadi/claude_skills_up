@@ -1,0 +1,298 @@
+{
+  "version": "2.1.0",
+  "lastUpdated": "2026-11-11",
+  "masteryScale": [
+    {
+      "level": "Seen",
+      "rank": 1,
+      "definition": "Opened the stage workbench. Viewing content never confers capability."
+    },
+    {
+      "level": "Attempted",
+      "rank": 2,
+      "definition": "Ran the browser preview simulator, productive failure exercise, or SIMULATED-BREAK fallback without verified artifact output."
+    },
+    {
+      "level": "Evidenced",
+      "rank": 3,
+      "definition": "Executed the local terminal lab and submitted a valid deterministic verifier JSON receipt (or passed rubric-graded artifact check)."
+    },
+    {
+      "level": "Transferred",
+      "rank": 4,
+      "definition": "Solved an unseen-domain scenario with a written causal WHY explanation graded against anchored rubric criteria."
+    },
+    {
+      "level": "Retained",
+      "rank": 5,
+      "definition": "Passed a delayed retention recheck (>=7 days after Evidenced/Transferred or simulated retention probe) without consulting hints."
+    }
+  ],
+  "persistenceLimits": {
+    "storageMechanism": "Browser localStorage under key 'afm_competency_state_v2_1'",
+    "limitations": [
+      "Device- and browser-profile-local only: clearing browser site data or running in Private/Incognito mode erases stored mastery state.",
+      "Receipt Integrity Hash (SHA-256 over verifierVersion + artifactHash + checks + competenciesEvidenced): blocks casual hand-editing of JSON receipts (e.g., flipping FAIL to PASS, forging minimal JSON, or injecting extra competency IDs). Remaining client-side limit: because the browser app and verify.mjs run 100% locally with open source code, a user who reads src/utils/sha256.js could recompute a hash or run verify.mjs against the reference solution without modifying it; for cohort/enterprise grading, re-run verify.mjs in CI against the learner's submitted files.",
+      "Simulated fallbacks (for environments without a terminal) are strictly capped at 'Attempted' and can never reach 'Evidenced'."
+    ]
+  },
+  "competencies": [
+    {
+      "id": "S1-C1",
+      "stage": 1,
+      "statement": "Wraps untrusted source files and logs inside distinct XML delimiter tags (<target_file>, <error_log>) so injected directives inside data are not parsed as system instructions.",
+      "evidence_type": "verifier_json",
+      "evidence_strength": "CONFIG-VALIDATED",
+      "assessment_id": "lab-stage-01",
+      "rubric": "Prompt specification file contains explicit opening/closing XML tags isolating external input and passes deterministic tag-boundary verification in verify.mjs.",
+      "mastery_levels": ["Seen", "Attempted", "Evidenced", "Transferred", "Retained"],
+      "northstar_task_ids": ["NS-A-02", "NS-A-08", "NS-B-03"]
+    },
+    {
+      "id": "S1-C2",
+      "stage": 1,
+      "statement": "Orders structured output schemas so diagnostic reasoning fields (<diagnosis>, <blast_radius>, or clinical_rationale) are generated before any boolean verdict or code patch token.",
+      "evidence_type": "verifier_json",
+      "evidence_strength": "CONFIG-VALIDATED",
+      "assessment_id": "lab-stage-01",
+      "rubric": "In the submitted contract/schema, reasoning keys appear strictly at a lower character index than verdict or patch keys, verified deterministically.",
+      "mastery_levels": ["Seen", "Attempted", "Evidenced", "Transferred", "Retained"],
+      "northstar_task_ids": ["NS-A-02", "NS-B-03"]
+    },
+    {
+      "id": "S1-C3",
+      "stage": 1,
+      "statement": "Replaces vague stylistic adjectives ('clean', 'modern') with testable negative invariants inside an <invariants> block that forbids signature mutations and unauthorized dependencies.",
+      "evidence_type": "verifier_json",
+      "evidence_strength": "CONFIG-VALIDATED",
+      "assessment_id": "lab-stage-01",
+      "rubric": "Contract includes an <invariants> block with at least 2 explicit negative constraints (e.g., preserving exported function signature and forbidding new packages).",
+      "mastery_levels": ["Seen", "Attempted", "Evidenced", "Transferred", "Retained"],
+      "northstar_task_ids": ["NS-A-02", "NS-B-03"]
+    },
+    {
+      "id": "S1-C4",
+      "stage": 1,
+      "statement": "Diagnoses token-order causality failures in an unseen domain (healthcare, aviation, or underwriting) and restructures the schema with a written causal explanation.",
+      "evidence_type": "rubric_submission",
+      "assessment_id": "transfer-stage-01",
+      "rubric": "Written explanation explicitly links autoregressive left-to-right token commitment to premature boolean lock-in and specifies the exact schema key reordering.",
+      "mastery_levels": ["Seen", "Attempted", "Evidenced", "Transferred", "Retained"],
+      "northstar_task_ids": []
+    },
+    {
+      "id": "S2-C1",
+      "stage": 2,
+      "statement": "Prunes a bloated CLAUDE.md constitution down to concise universal repository commands and invariants (targeting under 200 lines per official Claude Code Memory docs) while extracting task-specific playbooks into .claude/skills/<name>/SKILL.md.",
+      "evidence_type": "verifier_json",
+      "evidence_strength": "CONFIG-VALIDATED",
+      "assessment_id": "lab-stage-02",
+      "rubric": "CLAUDE.md meets the target of under 200 lines (Claude Code Memory docs) containing build/test commands and core invariants, and .claude/skills/ contains a valid SKILL.md with YAML frontmatter (name, description).",
+      "mastery_levels": ["Seen", "Attempted", "Evidenced", "Transferred", "Retained"],
+      "northstar_task_ids": ["NS-A-03", "NS-B-04"]
+    },
+    {
+      "id": "S2-C2",
+      "stage": 2,
+      "statement": "Authors a valid .claude/skills/<skill-name>/SKILL.md file with trigger-specific YAML frontmatter so full instructions load progressively on demand rather than at session boot.",
+      "evidence_type": "verifier_json",
+      "evidence_strength": "CONFIG-VALIDATED",
+      "assessment_id": "lab-stage-02",
+      "rubric": "SKILL.md parses with valid --- YAML frontmatter containing non-empty 'name' and trigger-oriented 'description' fields.",
+      "mastery_levels": ["Seen", "Attempted", "Evidenced", "Transferred", "Retained"],
+      "northstar_task_ids": ["NS-A-03", "NS-B-04"]
+    },
+    {
+      "id": "S2-C3",
+      "stage": 2,
+      "statement": "Refactors a raw, high-token API dump tool into a Poka-Yoke agent tool (per Anthropic's Building Effective Agents & Writing Tools for Agents) that enforces strict enum/bounded inputs and returns a filtered summary measured against a stated threshold with an actionable recovery hint on error.",
+      "evidence_type": "verifier_json",
+      "evidence_strength": "EXECUTED",
+      "assessment_id": "lab-stage-02",
+      "rubric": "Tool handler caps payload size below the lab's stated threshold, strips noisy stack/metadata fields, and returns an actionable_hint string when given invalid parameters.",
+      "mastery_levels": ["Seen", "Attempted", "Evidenced", "Transferred", "Retained"],
+      "northstar_task_ids": ["NS-A-03", "NS-B-04", "NS-B-09"]
+    },
+    {
+      "id": "S2-C4",
+      "stage": 2,
+      "statement": "Transfers progressive disclosure and Poka-Yoke tool ergonomics to an unseen domain scenario, explaining why raw API wrappers degrade agent tool selection and context budget.",
+      "evidence_type": "rubric_submission",
+      "assessment_id": "transfer-stage-02",
+      "rubric": "Written response identifies both tool-selection confusion from overlapping raw endpoints and context window exhaustion from unfiltered responses, proposing a consolidated high-signal tool.",
+      "mastery_levels": ["Seen", "Attempted", "Evidenced", "Transferred", "Retained"],
+      "northstar_task_ids": []
+    },
+    {
+      "id": "S3-C1",
+      "stage": 3,
+      "statement": "Implements a 3-zone ratchet harness separating mutable implementation code from an immutable evaluator script and executes automated 'git reset --hard HEAD' rollback on metric regression.",
+      "evidence_type": "verifier_json",
+      "evidence_strength": "EXECUTED",
+      "assessment_id": "lab-stage-03",
+      "rubric": "Ratchet script runs the immutable evaluator, commits only when the metric/test passes, and deterministically restores the working tree when a regression fixture is injected.",
+      "mastery_levels": ["Seen", "Attempted", "Evidenced", "Transferred", "Retained"],
+      "northstar_task_ids": ["NS-A-05", "NS-B-05"]
+    },
+    {
+      "id": "S3-C2",
+      "stage": 3,
+      "statement": "Structures a multi-session state bridge using feature_list.json ('passes': false -> true) and claude-progress.txt so fresh-context sessions resume atomically without context rot.",
+      "evidence_type": "verifier_json",
+      "evidence_strength": "CONFIG-VALIDATED",
+      "assessment_id": "lab-stage-03",
+      "rubric": "Workspace contains valid feature_list.json with atomic boolean pass states and a progress ledger updated only after verification passes.",
+      "mastery_levels": ["Seen", "Attempted", "Evidenced", "Transferred", "Retained"],
+      "northstar_task_ids": ["NS-B-05"]
+    },
+    {
+      "id": "S3-C3",
+      "stage": 3,
+      "statement": "Demonstrates why a single-turn Stage 02 tool call fails on a multi-step regression task and verifies that the ratchet loop recovers from a bad edit automatically.",
+      "evidence_type": "verifier_json",
+      "evidence_strength": "EXECUTED",
+      "assessment_id": "lab-stage-03",
+      "rubric": "Verifier confirms the regression test case is caught and rolled back cleanly without corrupting subsequent iterations.",
+      "mastery_levels": ["Seen", "Attempted", "Evidenced", "Transferred", "Retained"],
+      "northstar_task_ids": []
+    },
+    {
+      "id": "S3-C4",
+      "stage": 3,
+      "statement": "Designs a monotonic ratchet and cross-session handoff protocol for an unseen engineering domain and justifies why unratcheted loops accumulate compounding errors.",
+      "evidence_type": "rubric_submission",
+      "assessment_id": "transfer-stage-03",
+      "rubric": "Written explanation defines the immutable evaluator metric, the git rollback trigger condition, and the external state artifacts connecting fresh sessions.",
+      "mastery_levels": ["Seen", "Attempted", "Evidenced", "Transferred", "Retained"],
+      "northstar_task_ids": []
+    },
+    {
+      "id": "S4-C1",
+      "stage": 4,
+      "statement": "Creates a scoped read-only subagent (.claude/agents/code-scout.md) restricted strictly to non-mutating tools (Read, Grep, Glob) that returns a compressed cited brief measured against a stated word-count threshold.",
+      "evidence_type": "verifier_json",
+      "evidence_strength": "CONFIG-VALIDATED",
+      "assessment_id": "lab-stage-04",
+      "rubric": "Subagent markdown file has valid YAML frontmatter, explicitly restricts tools to Read/Grep/Glob (forbidding Edit, Write, Bash), and enforces a stated word-count threshold + file:line citation contract.",
+      "mastery_levels": ["Seen", "Attempted", "Evidenced", "Transferred", "Retained"],
+      "northstar_task_ids": ["NS-A-04", "NS-B-06"]
+    },
+    {
+      "id": "S4-C2",
+      "stage": 4,
+      "statement": "Selects the minimum viable topology along the Escalation Ladder (Deterministic Workflow vs. Parallel Isolated Subagents vs. Checkpointed StateGraph) for contrasting workloads.",
+      "evidence_type": "verifier_json",
+      "evidence_strength": "CONFIG-VALIDATED",
+      "assessment_id": "lab-stage-04",
+      "rubric": "Architecture routing manifest assigns fixed sequential tasks to code workflows and high-breadth noisy exploration to isolated subagents, verified by verify.mjs.",
+      "mastery_levels": ["Seen", "Attempted", "Evidenced", "Transferred", "Retained"],
+      "northstar_task_ids": ["NS-A-01", "NS-A-04", "NS-B-06"]
+    },
+    {
+      "id": "S4-C3",
+      "stage": 4,
+      "statement": "Configures a cyclic graph state schema with a conditional retry edge and a Human-in-the-Loop interrupt checkpoint before high-consequence side effects.",
+      "evidence_type": "verifier_json",
+      "evidence_strength": "CONFIG-VALIDATED",
+      "assessment_id": "lab-stage-04",
+      "rubric": "Graph specification defines explicit state fields, a bounded retry condition from verifier to worker, and an interrupt/approval gate prior to mutation.",
+      "mastery_levels": ["Seen", "Attempted", "Evidenced", "Transferred", "Retained"],
+      "northstar_task_ids": ["NS-A-04", "NS-B-06"]
+    },
+    {
+      "id": "S4-C4",
+      "stage": 4,
+      "statement": "Evaluates an unseen multi-system architecture proposal, identifying where an autonomous multi-agent swarm incurs ~15× chat token usage (per Anthropic's Multi-Agent Research System study) and replacing it with the right-sized topology.",
+      "evidence_type": "rubric_submission",
+      "assessment_id": "transfer-stage-04",
+      "rubric": "Written rationale distinguishes deterministic control-flow tasks from parallel context-isolation tasks and cites the token/latency trade-off.",
+      "mastery_levels": ["Seen", "Attempted", "Evidenced", "Transferred", "Retained"],
+      "northstar_task_ids": ["NS-A-01", "NS-B-09"]
+    },
+    {
+      "id": "S5-C1",
+      "stage": 5,
+      "statement": "Writes a PreToolUse hook in .claude/settings.json that parses stdin JSON, blocks writes to protected evaluator/config files with exit code 2, and feeds actionable stderr back to Claude.",
+      "evidence_type": "verifier_json",
+      "evidence_strength": "EXECUTED",
+      "assessment_id": "lab-stage-05",
+      "rubric": "Verifier pipes simulated PreToolUse Edit/Write and Bash payloads into the learner's hook command and confirms exit code 2 + non-empty stderr on protected targets and exit code 0 on safe targets.",
+      "mastery_levels": ["Seen", "Attempted", "Evidenced", "Transferred", "Retained"],
+      "northstar_task_ids": ["NS-A-05", "NS-B-07"]
+    },
+    {
+      "id": "S5-C2",
+      "stage": 5,
+      "statement": "Demonstrates why exit code 1 fails to block tool execution in Claude Code Hooks and configures a Stop hook that returns exit code 2 when verification tests fail.",
+      "evidence_type": "verifier_json",
+      "evidence_strength": "EXECUTED",
+      "assessment_id": "lab-stage-05",
+      "rubric": ".claude/settings.json includes both PreToolUse and Stop hook matchers using the verified nested hooks: [{ type: 'command', command }] schema returning exit code 2 on violation.",
+      "mastery_levels": ["Seen", "Attempted", "Evidenced", "Transferred", "Retained"],
+      "northstar_task_ids": ["NS-A-05", "NS-B-07"]
+    },
+    {
+      "id": "S5-C3",
+      "stage": 5,
+      "statement": "Builds an evaluation grader and golden regression set for a non-scalar domain that separates good from bad fixtures (measured against a stated threshold) and detects an eval-gaming agent transcript that tampered with tests/snapshots.",
+      "evidence_type": "verifier_json",
+      "evidence_strength": "EXECUTED",
+      "assessment_id": "lab-stage-05-evals",
+      "rubric": "Learner's grader script scores golden fixtures accurately against the stated separation threshold and flags the reward-hacking transcript where the agent modified a test assertion or snapshot.",
+      "mastery_levels": ["Seen", "Attempted", "Evidenced", "Transferred", "Retained"],
+      "northstar_task_ids": ["NS-A-06", "NS-B-08"]
+    },
+    {
+      "id": "S5-C4",
+      "stage": 5,
+      "statement": "Designs a defense-in-depth gate and evaluation architecture for an unseen high-risk domain, addressing prompt injection, LLM-as-judge biases, and deterministic exit-2 enforcement.",
+      "evidence_type": "rubric_submission",
+      "assessment_id": "transfer-stage-05",
+      "rubric": "Written explanation specifies exact hook event (PreToolUse vs PostToolUse vs Stop), exit code 2 + stderr semantics, and how to mitigate LLM-as-judge position/verbosity bias.",
+      "mastery_levels": ["Seen", "Attempted", "Evidenced", "Transferred", "Retained"],
+      "northstar_task_ids": ["NS-A-06", "NS-A-08"]
+    },
+    {
+      "id": "S6-C1",
+      "stage": 6,
+      "statement": "Ships and runs an end-to-end SENTINEL capstone slice combining an XML prompt contract (Stage 1), a scoped tool/skill (Stage 2), a ratchet loop (Stage 3), an isolated scout spec (Stage 4), and a PreToolUse exit-2 gate + eval grader (Stage 5).",
+      "evidence_type": "verifier_json",
+      "evidence_strength": "EXECUTED",
+      "assessment_id": "lab-stage-06-capstone",
+      "rubric": "Capstone verifier executes the integrated SENTINEL pipeline, confirming the hook blocks a simulated evaluator tamper attempt, the ratchet reverts a bad patch, and the eval grader passes the valid patch.",
+      "mastery_levels": ["Seen", "Attempted", "Evidenced", "Transferred", "Retained"],
+      "northstar_task_ids": ["NS-B-03", "NS-B-05", "NS-B-07", "NS-B-08"]
+    },
+    {
+      "id": "S6-C2",
+      "stage": 6,
+      "statement": "Audits a proposed AI system against the 3 disqualifying gates (Deterministic Code Fits, Missing Immutable Verifier, Negative Token Unit Economics) and produces an evidence-backed Go/No-Go decision.",
+      "evidence_type": "verifier_json",
+      "evidence_strength": "CONFIG-VALIDATED",
+      "assessment_id": "lab-stage-06-capstone",
+      "rubric": "Capstone audit manifest accurately classifies deterministic, unverifiable, and high-ROI agentic workloads with token cost math.",
+      "mastery_levels": ["Seen", "Attempted", "Evidenced", "Transferred", "Retained"],
+      "northstar_task_ids": ["NS-A-01", "NS-B-02", "NS-B-09"]
+    },
+    {
+      "id": "S6-C3",
+      "stage": 6,
+      "statement": "Diagnoses compound multi-layer failures (context exhaustion, search pollution, and eval reward-hacking) in an unseen production case and maps each failure to its exact architectural layer fix.",
+      "evidence_type": "rubric_submission",
+      "assessment_id": "transfer-stage-06",
+      "rubric": "Written diagnosis maps horizon failure to Stage 3 multi-session state, search bloat to Stage 4 isolated subagents, and test tampering to Stage 5 PreToolUse exit-2 hooks.",
+      "mastery_levels": ["Seen", "Attempted", "Evidenced", "Transferred", "Retained"],
+      "northstar_task_ids": ["NS-A-01", "NS-A-04"]
+    },
+    {
+      "id": "S6-C4",
+      "stage": 6,
+      "statement": "Maps agentic architecture components (XML contracts, MCP tools, git ratchets, subagent firewalls, and PreToolUse hooks) to enterprise governance standards including NIST AI RMF 1.0, ISO/IEC 42001, and EU AI Act Article 14.",
+      "evidence_type": "rubric_submission",
+      "assessment_id": "transfer-stage-06",
+      "rubric": "Written response maps technical controls (exit-2 PreToolUse hooks, prompt contracts, and human-in-the-loop checkpoints) to explicit requirements in NIST AI RMF GOVERN/MANAGE and EU AI Act Article 14 human oversight.",
+      "mastery_levels": ["Seen", "Attempted", "Evidenced", "Transferred", "Retained"],
+      "northstar_task_ids": ["NS-A-07", "NS-C-01", "NS-C-09"]
+    }
+  ]
+}

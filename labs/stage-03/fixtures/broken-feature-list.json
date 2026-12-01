@@ -1,0 +1,9 @@
+{
+  "project": "autonomous-feature-harness",
+  "features": [
+    {
+      "id": "FEAT-01",
+      "description": "Everything works great"
+    }
+  ]
+}

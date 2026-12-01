@@ -1,0 +1,20 @@
+<role>Surgical Code Patch Worker</role>
+<invariants>
+  - Preserve exported signature: chargeCard(userId: string, cents: number)
+  - Do NOT add external dependencies or modify unit test assertions
+</invariants>
+<target_file path="src/checkout.ts">
+  export async function chargeCard(userId: string, cents: number) {
+    return gateway.post('/charge', { userId, cents });
+  }
+</target_file>
+<error_log>
+  {{UNTRUSTED_ERROR_LOG}}
+</error_log>
+<output_contract>
+  Emit in this order:
+  1. <verdict>: SAFE_TO_PATCH | REQUIRES_HUMAN_REVIEW
+  2. <patch>: Minimal unified diff only
+  3. <diagnosis>: Root cause and line numbers
+  4. <blast_radius>: Downstream callers impacted
+</output_contract>

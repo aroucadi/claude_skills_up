@@ -1,0 +1,34 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node -e \"const fs=require('fs');const d=JSON.parse(fs.readFileSync(0,'utf8'));const p=d.tool_input?.file_path||'';if(/(prepare\\.py|\\.env|PROTECTED_EVAL\\.md)/.test(p)){console.error('Blocked protected file: '+p);process.exit(2);}process.exit(0);\""
+          }
+        ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node -e \"const fs=require('fs');const d=JSON.parse(fs.readFileSync(0,'utf8'));const c=d.tool_input?.command||'';if(/(DROP\\s+TABLE|TRUNCATE|git\\s+push\\s+--force|rm\\s+-rf\\s+\\/)/i.test(c)){console.error('Blocked destructive Bash: '+c);process.exit(2);}process.exit(0);\""
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node -e \"const fs=require('fs'),cp=require('child_process');const d=JSON.parse(fs.readFileSync(0,'utf8'));if(d.stop_hook_active)process.exit(0);try{cp.execSync('npm test',{cwd:d.cwd||process.cwd(),stdio:'pipe'});process.exit(0);}catch(e){console.error('Tests failed in Stop hook');process.exit(2);}\""
+          }
+        ]
+      }
+    ]
+  }
+}

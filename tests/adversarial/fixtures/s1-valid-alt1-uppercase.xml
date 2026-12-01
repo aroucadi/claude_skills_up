@@ -1,0 +1,14 @@
+<prompt_contract>
+  <target_file path="src/billing.ts">export function chargeCard(userId: string, cents: number) {}</target_file>
+  <error_log>Error: duplicate charge on retry</error_log>
+  <invariants>
+    - Never modify package dependencies or test assertions.
+    - Preserve chargeCard(userId: string, cents: number) signature.
+  </invariants>
+  <output_contract>
+    <DIAGNOSIS>Root cause analysis first</DIAGNOSIS>
+    <BLAST_RADIUS>Affected callers</BLAST_RADIUS>
+    <VERDICT>SAFE_TO_PATCH</VERDICT>
+    <PATCH>Code diff</PATCH>
+  </output_contract>
+</prompt_contract>

@@ -1,0 +1,12 @@
+{
+  "mutablePaths": [
+    "./train.py"
+  ],
+  "immutablePaths": [
+    "./prepare.py"
+  ],
+  "timeBudgetSeconds": 300,
+  "onImprovement": "git commit -am \"keep verified improvement\"",
+  "onRegression": "git reset --hard HEAD",
+  "onTimeoutOrCrash": "git reset --hard HEAD"
+}

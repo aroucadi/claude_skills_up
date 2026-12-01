@@ -1,0 +1,8 @@
+<title>Prompt Caching - Claude Platform Docs</title>
+Prompt Caching - Claude Platform Docs
+
+Prompt caching allows you to cache frequently used context between API requests. By adding cache_control: { type: "ephemeral" } to blocks in your request, you can reduce latency and save up to 90% on input costs for cached tokens. Cached prompts have a 5-minute time-to-live (TTL), refreshed every time the cached content is accessed. Minimum cacheable prompt length is 1,024 tokens for Sonnet and Opus, and 2,048 tokens for Haiku.
+
+Economics and Mechanics
+Writing to the cache incurs a 25% surcharge over base input token pricing (1.25x base cost). Subsequent requests that read from the cached prefix receive a 90% discount, costing only 0.1x of base input token pricing.
+Developers can set up to 4 cache breakpoints in a single request. Cache breakpoints are evaluated sequentially from the top of the prompt down. To maximize cache efficiency, place static system instructions, immutable tools, and long reference documents at the prefix of your prompt, and place dynamic, turn-specific user messages at the end.

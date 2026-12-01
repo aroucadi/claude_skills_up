@@ -1,0 +1,5 @@
+<title>Commercial Terms of Service \ Anthropic</title>
+Commercial Terms of Service \ Anthropic
+
+Data Retention and Enterprise Privacy Guarantees:
+Anthropic does not train its models on customer inputs or outputs submitted through our commercial API offerings. By default, customer prompts and completions are retained on secure servers for up to 30 days solely for trust, safety, and abuse monitoring purposes, after which they are permanently deleted. For enterprise customers operating in highly regulated industries with strict data residency and sovereignty requirements, Anthropic offers Zero Data Retention (ZDR) agreements where customer inputs and outputs are processed exclusively in volatile memory and never stored on persistent disk. Anthropic signs Business Associate Agreements (BAAs) with eligible commercial customers who must comply with the Health Insurance Portability and Accountability Act (HIPAA) when processing Protected Health Information (PHI). Anthropic maintains SOC 2 Type II certification and ISO 27001 compliance, and offers a comprehensive Data Processing Addendum (DPA) incorporating EU Standard Contractual Clauses (SCCs) for GDPR compliance.

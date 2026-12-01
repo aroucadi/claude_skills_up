@@ -1,0 +1,10 @@
+{
+  "COMMENT": "STAGE 04 STARTER STATEGRAPH (UNTOUCHED — WILL FAIL verify.mjs)",
+  "graphId": "starter-unbounded-graph",
+  "checkpointer": null,
+  "maxRetries": 0,
+  "nodes": [
+    { "id": "deploy_production", "type": "action", "mutating": true, "interruptBefore": false }
+  ],
+  "conditionalEdges": []
+}

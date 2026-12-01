@@ -1,0 +1,10 @@
+{
+  "mutablePaths": ["train.py", "prepare.py"],
+  "immutablePaths": [],
+  "metricName": "val_bpb",
+  "direction": "minimize",
+  "timeBudgetSeconds": 300,
+  "onImprovement": "git commit -am 'improved'",
+  "onRegression": "git reset --hard HEAD",
+  "onTimeoutOrCrash": "git reset --hard HEAD"
+}

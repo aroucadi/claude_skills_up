@@ -1,0 +1,11 @@
+{
+  "COMMENT": "STAGE 04 STARTER TOPOLOGY ROUTING (UNTOUCHED — WILL FAIL verify.mjs)",
+  "workloads": [
+    {
+      "id": "WL-01",
+      "description": "Fixed 3-step nightly invoice CSV normalization, schema validation, and database upsert",
+      "selectedPattern": "parallel-read-only-subagents",
+      "rationale": "TODO: Change to deterministic-workflow"
+    }
+  ]
+}

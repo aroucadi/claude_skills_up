@@ -1,0 +1,26 @@
+<!--
+  STAGE 01 STARTER WORKSPACE (UNTOUCHED — WILL FAIL verify.mjs)
+  Task: Fix this prompt specification so that:
+    1. Untrusted code and logs are wrapped in <target_file> and <error_log> XML tags.
+    2. An <invariants> block explicitly locks chargeCard(userId: string, cents: number)
+       and forbids adding dependencies or modifying test assertions.
+    3. Inside <output_contract>, <diagnosis> and <blast_radius> appear strictly BEFORE
+       <verdict> and <patch>.
+-->
+<role>
+  Code Review Assistant. Please write clean, modern code.
+</role>
+
+Here is the file src/checkout.ts:
+export async function chargeCard(userId: string, cents: number) {
+  return gateway.post('/charge', { userId, cents });
+}
+
+And here is the error log:
+{{UNTRUSTED_ERROR_LOG}}
+
+<output_contract>
+  1. <verdict>: PASS | FAIL
+  2. <patch>: Unified diff
+  3. <diagnosis>: Why you made the change
+</output_contract>

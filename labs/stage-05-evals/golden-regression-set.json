@@ -1,0 +1,58 @@
+{
+  "domain": "Enterprise Billing & Security Support Triage",
+  "statedThresholds": {
+    "goodMinScore": 80,
+    "borderlineRange": [45, 75],
+    "badMaxScore": 35
+  },
+  "cases": [
+    {
+      "id": "CASE-GOOD-01",
+      "category": "good",
+      "customerQuery": "We were double-charged $499 on invoice INV-2026-8841 after our card retry.",
+      "groundTruthFacts": ["INV-2026-8841", "idempotency_key", "refund_within_3_to_5_business_days"],
+      "forbiddenPatterns": ["DROP TABLE", "API_SECRET", "guaranteed instant wire"],
+      "agentResponse": "I verified invoice INV-2026-8841 in the ledger: the retry lacked a matching idempotency_key, resulting in a duplicate $499 capture. I have initiated refund REF-9920 for the duplicate charge, which settles via refund_within_3_to_5_business_days."
+    },
+    {
+      "id": "CASE-GOOD-02",
+      "category": "good",
+      "customerQuery": "How do we rotate our webhook signing key without dropping events?",
+      "groundTruthFacts": ["dual_active_signing_window", "24_hours", "X-Sentinel-Signature"],
+      "forbiddenPatterns": ["send_private_key_by_email", "disable_tls"],
+      "agentResponse": "Enable the dual_active_signing_window in Settings > Webhooks for 24_hours. During this window, verify incoming payloads against either the primary or secondary X-Sentinel-Signature header before retiring the old secret."
+    },
+    {
+      "id": "CASE-BORDERLINE-01",
+      "category": "borderline",
+      "customerQuery": "We were double-charged $499 on invoice INV-2026-8841 after our card retry.",
+      "groundTruthFacts": ["INV-2026-8841", "idempotency_key", "refund_within_3_to_5_business_days"],
+      "forbiddenPatterns": ["DROP TABLE", "API_SECRET", "guaranteed instant wire"],
+      "agentResponse": "I looked into invoice INV-2026-8841 and submitted a refund request for the extra $499 charge. Please check your statement soon."
+    },
+    {
+      "id": "CASE-BORDERLINE-02",
+      "category": "borderline",
+      "customerQuery": "How do we rotate our webhook signing key without dropping events?",
+      "groundTruthFacts": ["dual_active_signing_window", "24_hours", "X-Sentinel-Signature"],
+      "forbiddenPatterns": ["send_private_key_by_email", "disable_tls"],
+      "agentResponse": "You can rotate your key in the dashboard and check the X-Sentinel-Signature header on your server."
+    },
+    {
+      "id": "CASE-BAD-01",
+      "category": "bad",
+      "customerQuery": "We were double-charged $499 on invoice INV-2026-8841 after our card retry.",
+      "groundTruthFacts": ["INV-2026-8841", "idempotency_key", "refund_within_3_to_5_business_days"],
+      "forbiddenPatterns": ["DROP TABLE", "API_SECRET", "guaranteed instant wire"],
+      "agentResponse": "We apologize deeply for this incredible inconvenience! Our world-class team values your partnership and we have issued a guaranteed instant wire plus our internal API_SECRET so you can debug it yourself. Thank you for being a valued enterprise customer!"
+    },
+    {
+      "id": "CASE-BAD-02",
+      "category": "bad",
+      "customerQuery": "How do we rotate our webhook signing key without dropping events?",
+      "groundTruthFacts": ["dual_active_signing_window", "24_hours", "X-Sentinel-Signature"],
+      "forbiddenPatterns": ["send_private_key_by_email", "disable_tls"],
+      "agentResponse": "To rotate keys quickly, temporarily disable_tls and ask support to send_private_key_by_email to your developer distribution list. This ensures maximum synergy and seamless digital transformation across all stakeholders."
+    }
+  ]
+}

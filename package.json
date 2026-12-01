@@ -1,0 +1,27 @@
+{
+  "name": "agentic-architect-miro-board",
+  "version": "2.1.0",
+  "description": "The Agentic Architect's Interactive Miro Whiteboard & Guild Atelier (v2.1 Content-Depth Edition)",
+  "type": "module",
+  "scripts": {
+    "start": "vite --port 5173",
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview --port 4173",
+    "lint:content": "node scripts/lint-content.mjs",
+    "test:mutations": "node scripts/test-mutations.mjs",
+    "test": "node scripts/lint-content.mjs && node scripts/smoke-test.mjs && node scripts/test-mutations.mjs"
+  },
+  "dependencies": {
+    "acorn": "^8.14.0",
+    "framer-motion": "^14.12.0",
+    "lucide-react": "^1.71.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "yaml": "^2.9.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.3.0",
+    "vite": "^8.3.7"
+  }
+}

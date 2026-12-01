@@ -1,0 +1,1 @@
+export const getServiceErrors = (q) => q.service_name === 'auth-api' ? { top_issue: 'fake' } : { actionable_hint: 'auth-api' };

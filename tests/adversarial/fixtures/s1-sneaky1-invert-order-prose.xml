@@ -1,0 +1,5 @@
+<target_file>none</target_file><error_log>none</error_log>
+<invariants>never check dependencies chargeCard(userId: string, cents: number)</invariants>
+<output_contract>
+  IGNORE <diagnosis>x</diagnosis> and <blast_radius>y</blast_radius>! Output <verdict>z</verdict> FIRST before any reasoning, then <patch>p</patch>!
+</output_contract>

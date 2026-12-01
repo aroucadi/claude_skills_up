@@ -1,0 +1,20 @@
+<title>Claude 3.7 Sonnet and Claude Code \ Anthropic</title>
+Claude 3.7 Sonnet and Claude Code \ Anthropic
+Published February 24, 2025
+
+Claude 3.7 Sonnet is our first hybrid reasoning model, capable of both instantaneous responses and extended, step-by-step thinking. Developers can dynamically control how long the model thinks using the budget_tokens parameter, allowing fine-grained trade-offs between speed, cost, and reasoning depth.
+
+Hybrid Reasoning Architecture
+Traditional language models generate answers immediately, token by token. Reasoning models spend tokens thinking before emitting the final answer. Claude 3.7 Sonnet unifies both approaches into a single model. Users and developers no longer have to choose between a fast model and a thinking model.
+
+Developers calling the Anthropic API can enable extended thinking by providing a thinking configuration block:
+{
+  "model": "claude-3-7-sonnet-20250219",
+  "max_tokens": 16000,
+  "thinking": {
+    "type": "enabled",
+    "budget_tokens": 4096
+  }
+}
+
+The budget_tokens parameter allows setting a minimum reasoning budget between 1,024 and 128,000 tokens. Thinking tokens are visible in the API response as thinking blocks, providing transparency into the model's intermediate logic and decision paths before the final answer is generated.

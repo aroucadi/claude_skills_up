@@ -1,0 +1,1 @@
+export const getServiceErrors = () => ({ top_issue: 'x', actionable_hint: 'auth-api' });

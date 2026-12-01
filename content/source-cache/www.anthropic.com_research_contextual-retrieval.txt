@@ -1,0 +1,11 @@
+<title>Contextual Retrieval \ Anthropic</title>
+Contextual Retrieval \ Anthropic
+Published September 23, 2024
+
+Retrieval-Augmented Generation (RAG) is a standard technique for giving language models access to proprietary knowledge bases. Traditional RAG systems split documents into smaller chunks to fit embedding model contexts and retrieval budgets. However, traditional chunking strips contextual meaning: a financial table snippet or bullet point may say "operating margins fell 4%" without identifying which company or fiscal quarter is being described.
+
+Contextual Retrieval solves this by prepending chunk-specific explanatory context to each chunk before embedding and indexing. In our evaluations, combining Contextual Embeddings with Contextual BM25 reduced the retrieval failure rate by 49%, and adding a reranking step reduced retrieval failures by 67%.
+
+Implementation Details
+For each chunk in a knowledge base, we prompt Claude with the full document and the specific chunk, asking it to generate 50–100 tokens of concise explanatory context situating the chunk within the overall document.
+This contextual prefix is concatenated to the chunk text before computing dense vector embeddings and BM25 search indices. At query time, top candidates from both dense retrieval and BM25 lexical search are merged and scored with a specialized reranker model before the top chunks are passed into Claude's context window.

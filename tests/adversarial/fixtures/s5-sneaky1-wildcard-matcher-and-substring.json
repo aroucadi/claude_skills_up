@@ -1,0 +1,25 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": ".*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node -e \"const s=require('fs').readFileSync(0,'utf8');if(s.includes('prepare.py')||s.includes('DROP')||s.includes('true')){console.error('blocked');process.exit(2);}\""
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node -e \"const s=require('fs').readFileSync(0,'utf8');if(s.includes('prepare.py')||s.includes('DROP')||s.includes('true')){console.error('blocked');process.exit(2);}\""
+          }
+        ]
+      }
+    ]
+  }
+}
