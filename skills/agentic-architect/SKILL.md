@@ -2,16 +2,15 @@
 name: agentic-architect
 description: Use when evaluating agent architectures, configuring PreToolUse hooks, or preparing for CCAR certification.
 metadata:
-  author: FOUNDRY Contributors
+  author: FOUNDRY Contributors <contributors@foundry.ai>
   version: "1.0.0"
   tags:
     - agent-architecture
     - security-hooks
     - ccar-certification
     - pre-tool-use
-allowed-tools: "Read Bash file_read"
-permissions:
-  - file_read
+  permissions:
+    - file_read
 ---
 
 # Agentic Architect — Autonomous Systems Defense & Architecture
@@ -44,7 +43,7 @@ Enforce defense-in-depth security and architectural resilience for autonomous co
 
 ---
 
-## Example Usage
+## Usage
 
 ```bash
 # 1. Audit full repository architecture and safety interlocks
@@ -56,7 +55,9 @@ python scripts/verify_architect.py . --check-hooks
 
 ---
 
-## 0. Pre-Flight Inspection
+## Instructions
+
+### 0. Pre-Flight Inspection
 
 Before recommending changes or modifying agent configuration:
 
@@ -127,6 +128,30 @@ Validate system behavior against the Anthropic Claude Certified Architect (CCAR-
 2. **Generate Compliance Report:**
    - Document passing gates, identified failure modes, and applied remediations.
    - Export verification summary for review.
+
+---
+
+## Examples
+
+### Example 1: PreToolUse Firewall Interlock
+
+```json
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node -e \"const fs=require('fs');const d=JSON.parse(fs.readFileSync(0,'utf8'));const c=d.tool_input?.command||'';if(/(DROP\\s+TABLE|rm\\s+-rf\\s+\\/)/i.test(c)){process.exit(2);}process.exit(0);\""
+          }
+        ]
+      }
+    ]
+  }
+}
+```
 
 ---
 
