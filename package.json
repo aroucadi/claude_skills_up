@@ -10,6 +10,7 @@
     "preview": "vite preview --port 4173",
     "lint:content": "node scripts/lint-content.mjs",
     "test:mutations": "node scripts/test-mutations.mjs",
+    "test:harness": "node --test tests/harness_engine.test.mjs",
     "test": "node scripts/lint-content.mjs && node scripts/smoke-test.mjs && node scripts/test-mutations.mjs"
   },
   "dependencies": {
