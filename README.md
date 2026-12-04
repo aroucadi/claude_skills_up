@@ -1,29 +1,25 @@
-<div align="center">
+![claude-skills_up banner](assets/banner-v2.svg)
 
-# FOUNDRY
+# claude-skills_up
 
-<h3>Deterministic AI Agent Defense Skills & Interactive Combat Studio</h3>
+> Deterministic AI agent defense skills halting rogue tool calls via exit code 2 PreToolUse OS hooks. · **7 DEFENSE SKILLS** · 341 TESTS PASSED · **0 ROGUE WRITES** · PRETOOLUSE OS HOOKS · EXIT CODE 2 ENFORCEMENT.
 
-<p>Stop rogue tool calls, credential leaks, and prompt drift before code ships.</p>
+Built by **[Alaa Eddine Roucadi](https://www.linkedin.com/in/aroucadi/)** — Enterprise Transformation & Agentic Delivery Systems.
 
-[![NVIDIA SkillEvaluator](https://img.shields.io/badge/NVIDIA%20SkillEvaluator-Grade%20A%20100%2F100-76B900.svg)](#nvidia-skillevaluator-benchmark)
-[![Harness Compatibility](https://img.shields.io/badge/Harnesses-7%20of%207%20Loaded-blue.svg)](#universal-harness-compatibility)
-[![Tests Passed](https://img.shields.io/badge/Tests-341%20Passed-success.svg)](#testing-and-verification)
-[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE)
-
-<p>
-  <a href="#quickstart">Quickstart</a> &middot;
-  <a href="#what-is-foundry-in-30-seconds">Why FOUNDRY</a> &middot;
-  <a href="#nvidia-skillevaluator-benchmark">Benchmark</a> &middot;
-  <a href="#how-it-works-system-architecture">Architecture</a> &middot;
-  <a href="#the-6-hands-on-labs-ccar-combat-studio">Labs</a> &middot;
-  <a href="https://aroucadi.github.io/claude_skills_up/">Live Studio</a> &middot;
-  <a href="./CONTRIBUTING.md">Contributing</a>
+<p align="center">
+  <a href="https://github.com/aroucadi/claude_skills_up/actions">
+    <img src="https://img.shields.io/badge/CI-Passing-ff2d4f?style=flat-square" alt="CI" />
+  </a>
+  <a href="https://github.com/aroucadi/claude_skills_up/releases">
+    <img src="https://img.shields.io/badge/Release-v1.2.0-a855f7?style=flat-square" alt="Release" />
+  </a>
+  <a href="./LICENSE">
+    <img src="https://img.shields.io/badge/License-MIT-f6b44b?style=flat-square" alt="License" />
+  </a>
+  <a href="https://github.com/aroucadi/claude_skills_up">
+    <img src="https://img.shields.io/badge/Harnesses-Antigravity%20%7C%20Claude%20%7C%20Codex-brightgreen?style=flat-square" alt="Harnesses" />
+  </a>
 </p>
-
-![Agentic Architect Verification Demo](assets/demo.gif)
-
-</div>
 
 ---
 
@@ -39,6 +35,14 @@ Most developers protect their coding agents with prose instructions in prompts:
 ---
 
 ## Quickstart
+### 30-Second Runnable Usage Example
+
+```bash
+# Run 341 deterministic defense tests across all 7 skills
+python3 -m pytest tests/ -v
+```
+
+
 
 <table><tbody><tr valign="top">
 <td width="33%">
