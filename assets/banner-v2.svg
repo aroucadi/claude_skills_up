@@ -40,7 +40,7 @@
 
   <!-- Top Metadata Row -->
   <g class="mono" font-size="12" letter-spacing="2.2">
-    <text x="80" y="52" class="dim">CLAUDE-SKILLS_UP / MAIN / DETERMINISTIC DEFENSE SKILLS & INTERACTIVE COMBAT STUDIO</text>
+    <text x="80" y="52" class="dim">CLAUDE-SKILLS_UP / MAIN / DETERMINISTIC DEFENSE SKILLS &amp; INTERACTIVE COMBAT STUDIO</text>
     <text x="1840" y="52" text-anchor="end" class="muted">github.com/aroucadi/claude_skills_up</text>
   </g>
   <line x1="80" y1="72" x2="1840" y2="72" stroke="#1d1f2b"/>
